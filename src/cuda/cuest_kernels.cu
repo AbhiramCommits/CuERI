@@ -140,8 +140,8 @@ __device__ inline void scatter8(DeviceBasis db, const QuartetDev& q, int fa, int
 }
 
 template <typename T, int LA, int LB, int LC, int LD>
-__global__ void cuest_eri_kernel(DeviceBasis db, const QuartetDev* quartets, int nq, double* eri,
-                                 int nbf, int algo) {
+__global__ void cuest_eri_kernel(DeviceBasis db, const QuartetDev* quartets, int nq, double* out,
+                                 int nbf, int algo, bool packed) {
   const int qi = blockIdx.x;
   if (qi >= nq)
     return;
@@ -170,7 +170,10 @@ __global__ void cuest_eri_kernel(DeviceBasis db, const QuartetDev* quartets, int
           for (int pd = 0; pd < db.shell_nprim[q.l]; ++pd)
             val += device_prim_eri<T>(db, q.i, q.j, q.k, q.l, ica, icb, icc, icd, ka, kb, kc, kd,
                                       pa, pb, pc, pd, algo);
-    scatter8(db, q, fa, fb, fc, fd, static_cast<double>(val), eri, nbf);
+    if (packed)
+      out[q.offset + t] = static_cast<double>(val);
+    else
+      scatter8(db, q, fa, fb, fc, fd, static_cast<double>(val), out, nbf);
   }
 }
 
@@ -246,8 +249,10 @@ __global__ void cuest_schwarz_kernel(DeviceBasis db, double* q_pair, int npairs)
     double val = 0.0;
     for (int pa = 0; pa < db.shell_nprim[i]; ++pa)
       for (int pb = 0; pb < db.shell_nprim[j]; ++pb)
-        val += static_cast<double>(device_prim_eri<double>(db, i, j, i, j, ica, icb, icc, icd, ka,
-                                                           kb, kc, kd, pa, pb, pa, pb, 0));
+        for (int pc = 0; pc < db.shell_nprim[i]; ++pc)
+          for (int pd = 0; pd < db.shell_nprim[j]; ++pd)
+            val += device_prim_eri<double>(db, i, j, i, j, ica, icb, icc, icd, ka, kb, kc, kd, pa,
+                                           pb, pc, pd, 0);
     best = fmax(best, fabs(val));
   }
   /* block reduction */
@@ -293,45 +298,40 @@ int cuest_cuda_launch_schwarz(const DeviceBasis& db, double* q_pair) {
   return static_cast<int>(cudaGetLastError());
 }
 
-int cuest_cuda_launch_eri(const DeviceBasis& db, const QuartetDev* host_quartets, int nq, bool fp32,
-                          int algo, double* eri, size_t* screened_out) {
+int cuest_cuda_launch_eri(const DeviceBasis& db, const int* host_shell_L,
+                          const QuartetDev* host_quartets, int nq, bool fp32, int algo, bool packed,
+                          double* out) {
   if (nq <= 0)
     return 0;
-  QuartetDev* dq = nullptr;
-  if (cudaMalloc(&dq, sizeof(QuartetDev) * nq) != cudaSuccess)
-    return 1;
-  if (cudaMemcpy(dq, host_quartets, sizeof(QuartetDev) * nq, cudaMemcpyHostToDevice) !=
-      cudaSuccess) {
-    cudaFree(dq);
-    return 1;
-  }
   /* One launch per angular-momentum class so that the template parameters match
      the actual shells and register pressure scales with the class. */
   for (int cls = 0; cls < 81; ++cls) {
     std::vector<QuartetDev> bucket;
     for (int k = 0; k < nq; ++k) {
-      const int la = db.shell_L[host_quartets[k].i];
-      const int lb = db.shell_L[host_quartets[k].j];
-      const int lc = db.shell_L[host_quartets[k].k];
-      const int ld = db.shell_L[host_quartets[k].l];
-      if (((la * 3 + lb) * 3 + lc) * 3 + ld == cls)
-        bucket.push_back(host_quartets[k]);
+      const QuartetDev& q = host_quartets[k];
+      const int* L = host_shell_L;
+      if (((L[q.i] * 3 + L[q.j]) * 3 + L[q.k]) * 3 + L[q.l] == cls)
+        bucket.push_back(q);
     }
     if (bucket.empty())
       continue;
     QuartetDev* dqb = nullptr;
-    if (cudaMalloc(&dqb, sizeof(QuartetDev) * bucket.size()) != cudaSuccess) {
-      cudaFree(dq);
+    if (cudaMalloc(&dqb, sizeof(QuartetDev) * bucket.size()) != cudaSuccess)
+      return 1;
+    if (cudaMemcpy(dqb, bucket.data(), sizeof(QuartetDev) * bucket.size(),
+                   cudaMemcpyHostToDevice) != cudaSuccess) {
+      cudaFree(dqb);
       return 1;
     }
-    cudaMemcpy(dqb, bucket.data(), sizeof(QuartetDev) * bucket.size(), cudaMemcpyHostToDevice);
     const int ni = static_cast<int>(bucket.size());
-#define CUEST_LAUNCH(LA, LB, LC, LD)                                                         \
-  do {                                                                                       \
-    if (fp32)                                                                                \
-      cuest_eri_kernel<float, LA, LB, LC, LD><<<ni, 128>>>(db, dqb, ni, eri, db.nbf, algo);  \
-    else                                                                                     \
-      cuest_eri_kernel<double, LA, LB, LC, LD><<<ni, 128>>>(db, dqb, ni, eri, db.nbf, algo); \
+#define CUEST_LAUNCH(LA, LB, LC, LD)                             \
+  do {                                                           \
+    if (fp32)                                                    \
+      cuest_eri_kernel<float, LA, LB, LC, LD>                    \
+          <<<ni, 128>>>(db, dqb, ni, out, db.nbf, algo, packed); \
+    else                                                         \
+      cuest_eri_kernel<double, LA, LB, LC, LD>                   \
+          <<<ni, 128>>>(db, dqb, ni, out, db.nbf, algo, packed); \
   } while (0)
     switch (cls) {
       case 0:
@@ -583,9 +583,6 @@ int cuest_cuda_launch_eri(const DeviceBasis& db, const QuartetDev* host_quartets
 #undef CUEST_LAUNCH
     cudaFree(dqb);
   }
-  cudaFree(dq);
-  if (screened_out)
-    *screened_out = 0;
   return static_cast<int>(cudaGetLastError());
 }
 

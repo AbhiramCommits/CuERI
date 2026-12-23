@@ -6,7 +6,7 @@
 
 #include <cuda_runtime.h>
 
-#include <cstdio>
+#include <algorithm>
 #include <vector>
 
 namespace cuest {
@@ -101,6 +101,13 @@ bool build_device_basis(const BasisData& basis, DeviceBuffers& buf, DeviceBasis&
   return true;
 }
 
+std::vector<int> host_shell_momenta(const BasisData& basis) {
+  std::vector<int> out;
+  for (const PrimShell& s : basis.shells)
+    out.push_back(s.L);
+  return out;
+}
+
 }  // namespace
 
 cuestStatus_t cuda_one_electron(const BasisData& basis, int which, cuestPrecision_t precision,
@@ -144,7 +151,10 @@ cuestStatus_t cuda_schwarz(const BasisData& basis, double* q_pair) {
     cudaFree(d_q);
     return CUEST_INTERNAL_ERROR;
   }
-  cudaMemcpy(q_pair, d_q, sizeof(double) * n, cudaMemcpyDeviceToHost);
+  if (cudaMemcpy(q_pair, d_q, sizeof(double) * n, cudaMemcpyDeviceToHost) != cudaSuccess) {
+    cudaFree(d_q);
+    return CUEST_INTERNAL_ERROR;
+  }
   cudaFree(d_q);
   return CUEST_SUCCESS;
 }
@@ -168,7 +178,7 @@ cuestStatus_t cuda_eri_tensor(const BasisData& basis, cuestPrecision_t precision
         ++screened;
         continue;
       }
-      quartets.push_back({pairs[a].i, pairs[a].j, pairs[b].i, pairs[b].j});
+      quartets.push_back({pairs[a].i, pairs[a].j, pairs[b].i, pairs[b].j, 0});
     }
   }
 
@@ -181,19 +191,23 @@ cuestStatus_t cuda_eri_tensor(const BasisData& basis, cuestPrecision_t precision
   cudaEventCreate(&start);
   cudaEventCreate(&stop);
   cudaEventRecord(start);
-  size_t ignored = 0;
+  const std::vector<int> shell_L = host_shell_momenta(basis);
   const int rc =
-      cuest_cuda_launch_eri(db, quartets.data(), static_cast<int>(quartets.size()),
-                            precision == CUEST_FP32, static_cast<int>(algo), d_eri, &ignored);
+      cuest_cuda_launch_eri(db, shell_L.data(), quartets.data(), static_cast<int>(quartets.size()),
+                            precision == CUEST_FP32, static_cast<int>(algo), false, d_eri);
   cudaEventRecord(stop);
-  cudaEventSynchronize(stop);
+  /* A fault inside a kernel only shows up here, not at launch. */
+  const cudaError_t finished = cudaEventSynchronize(stop);
   float ms = 0.0f;
   cudaEventElapsedTime(&ms, start, stop);
-  if (rc != 0) {
+  cudaEventDestroy(start);
+  cudaEventDestroy(stop);
+  if (rc != 0 || finished != cudaSuccess ||
+      cudaMemcpy(eri, d_eri, sizeof(double) * n * n * n * n, cudaMemcpyDeviceToHost) !=
+          cudaSuccess) {
     cudaFree(d_eri);
     return CUEST_INTERNAL_ERROR;
   }
-  cudaMemcpy(eri, d_eri, sizeof(double) * n * n * n * n, cudaMemcpyDeviceToHost);
   cudaFree(d_eri);
   if (stats) {
     stats->quartets_total = total;
@@ -208,17 +222,50 @@ cuestStatus_t cuda_eri_tensor(const BasisData& basis, cuestPrecision_t precision
 cuestStatus_t cuda_eri_batch(const BasisData& basis, const cuestQuartet_t* quartets, int nquartets,
                              cuestPrecision_t precision, cuestEriAlgo_t algo, double* out,
                              const size_t* offsets) {
-  (void)basis;
-  (void)quartets;
-  (void)nquartets;
-  (void)precision;
-  (void)algo;
-  (void)out;
-  (void)offsets;
-  /* The batch entry point packs variable-size blocks contiguously, which the
-     scatter-based device kernel does not produce.  The CPU backend implements
-     it; the CUDA backend reports the gap instead of returning wrong data. */
-  return CUEST_NOT_SUPPORTED;
+  if (nquartets < 0 || (nquartets > 0 && (!quartets || !out)))
+    return CUEST_INVALID_VALUE;
+  if (nquartets == 0)
+    return CUEST_SUCCESS;
+  std::vector<QuartetDev> work;
+  std::vector<size_t> sizes;
+  size_t total = 0;
+  for (int iq = 0; iq < nquartets; ++iq) {
+    const cuestQuartet_t& q = quartets[iq];
+    size_t block = 1;
+    for (int id : {q.i, q.j, q.k, q.l}) {
+      if (id < 0 || id >= basis.nshells)
+        return CUEST_INVALID_VALUE;
+      const PrimShell& s = basis.shells[static_cast<size_t>(id)];
+      block *= static_cast<size_t>(s.nctr) * s.ncomp();
+    }
+    work.push_back({q.i, q.j, q.k, q.l, total});
+    sizes.push_back(block);
+    total += block;
+  }
+
+  DeviceBuffers buf;
+  DeviceBasis db;
+  if (!build_device_basis(basis, buf, db))
+    return CUEST_OUT_OF_MEMORY;
+  double* d_out = nullptr;
+  if (cudaMalloc(&d_out, sizeof(double) * total) != cudaSuccess)
+    return CUEST_OUT_OF_MEMORY;
+  const std::vector<int> shell_L = host_shell_momenta(basis);
+  const int rc =
+      cuest_cuda_launch_eri(db, shell_L.data(), work.data(), nquartets, precision == CUEST_FP32,
+                            static_cast<int>(algo), true, d_out);
+  /* The device packs blocks back to back; caller offsets may leave gaps. */
+  std::vector<double> packed(offsets ? total : 0);
+  const bool ok =
+      rc == 0 && cudaMemcpy(offsets ? packed.data() : out, d_out, sizeof(double) * total,
+                            cudaMemcpyDeviceToHost) == cudaSuccess;
+  cudaFree(d_out);
+  if (!ok)
+    return CUEST_INTERNAL_ERROR;
+  if (offsets)
+    for (int iq = 0; iq < nquartets; ++iq)
+      std::copy_n(packed.data() + work[iq].offset, sizes[iq], out + offsets[iq]);
+  return CUEST_SUCCESS;
 }
 
 }  // namespace cuest

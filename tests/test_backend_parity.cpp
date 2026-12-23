@@ -33,30 +33,56 @@ void record_skip(const char* reason) {
 }
 
 #if CUEST_HAS_CUDA
+double max_diff(const std::vector<double>& a, const std::vector<double>& b) {
+  double worst = 0.0;
+  for (size_t k = 0; k < a.size(); ++k)
+    worst = std::max(worst, std::fabs(a[k] - b[k]));
+  return worst;
+}
+
 int compare_case(const char* molecule, const char* basis_name, double& worst) {
   const std::string path = std::string(CUEST_SOURCE_DIR) + "/data/molecules/" + molecule + ".json";
   cuest::Molecule mol;
   std::string err;
-  if (!cuest::load_molecule(path, mol, err))
-    return 1;
   cuest::BasisData basis;
-  if (!cuest::build_basis(mol, basis_name, basis, err))
+  if (!cuest::load_molecule(path, mol, err) || !cuest::build_basis(mol, basis_name, basis, err))
     return 1;
+  int failures = 0;
+  auto check = [&](const char* what, double dev, double tol) {
+    const bool ok = dev <= tol;
+    std::printf("  parity %s/%s %s: max |CUDA-CPU| = %.3e%s\n", molecule, basis_name, what, dev,
+                ok ? "" : "  FAILED");
+    failures += ok ? 0 : 1;
+    if (tol <= 1e-10)
+      worst = std::max(worst, dev);
+  };
+
   const size_t n = static_cast<size_t>(basis.nbf);
+  const size_t ns = static_cast<size_t>(basis.nshells);
+  std::vector<double> cpu2(n * n), gpu2(n * n);
+  const char* names[3] = {"overlap", "kinetic", "nuclear"};
+  for (int which = 0; which < 3; ++which) {
+    if (cuest::cpu_one_electron(basis, which, CUEST_FP64, cpu2.data(), basis.nbf) !=
+            CUEST_SUCCESS ||
+        cuest::cuda_one_electron(basis, which, CUEST_FP64, gpu2.data(), basis.nbf) != CUEST_SUCCESS)
+      return failures + 1;
+    check(names[which], max_diff(cpu2, gpu2), 1e-10);
+  }
+  std::vector<double> cpuq(ns * ns), gpuq(ns * ns);
+  if (cuest::cpu_schwarz(basis, cpuq.data()) != CUEST_SUCCESS ||
+      cuest::cuda_schwarz(basis, gpuq.data()) != CUEST_SUCCESS)
+    return failures + 1;
+  check("schwarz", max_diff(cpuq, gpuq), 1e-10);
+
   std::vector<double> cpu(n * n * n * n), gpu(n * n * n * n);
   cuestEriStats_t st{};
-  if (cuest::cpu_eri_tensor(basis, CUEST_FP64, CUEST_ERI_ALGO_MD, 1e-12, cpu.data(), &st) !=
-      CUEST_SUCCESS)
-    return 1;
-  if (cuest::cuda_eri_tensor(basis, CUEST_FP64, CUEST_ERI_ALGO_MD, 1e-12, gpu.data(), &st) !=
-      CUEST_SUCCESS)
-    return 1;
-  double dev = 0.0;
-  for (size_t k = 0; k < cpu.size(); ++k)
-    dev = std::max(dev, std::fabs(cpu[k] - gpu[k]));
-  worst = std::max(worst, dev);
-  std::printf("  parity %s/%s: max |CUDA-CPU| = %.3e\n", molecule, basis_name, dev);
-  return dev > 1e-10 ? 1 : 0;
+  for (cuestEriAlgo_t algo : {CUEST_ERI_ALGO_MD, CUEST_ERI_ALGO_RYS}) {
+    if (cuest::cpu_eri_tensor(basis, CUEST_FP64, algo, 1e-12, cpu.data(), &st) != CUEST_SUCCESS ||
+        cuest::cuda_eri_tensor(basis, CUEST_FP64, algo, 1e-12, gpu.data(), &st) != CUEST_SUCCESS)
+      return failures + 1;
+    check(algo == CUEST_ERI_ALGO_MD ? "eri md" : "eri rys", max_diff(cpu, gpu), 1e-10);
+  }
+  return failures;
 }
 
 #endif

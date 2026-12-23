@@ -45,6 +45,7 @@ struct DeviceBasis {
 
 struct QuartetDev {
   int i, j, k, l;
+  size_t offset; /* first element of this block in a packed (batch) output */
 };
 
 /* Launchers implemented in cuest_kernels.cu (plain C++ entry points so the
@@ -52,8 +53,11 @@ struct QuartetDev {
 int cuest_cuda_launch_one_electron(const DeviceBasis& db, int which, bool fp32, double* out, int ld,
                                    int nwork);
 int cuest_cuda_launch_schwarz(const DeviceBasis& db, double* q_pair);
-int cuest_cuda_launch_eri(const DeviceBasis& db, const QuartetDev* host_quartets, int nq, bool fp32,
-                          int algo, double* eri, size_t* screened_out);
+/* host_shell_L lives in host memory: db only holds device pointers.  With packed set,
+   out receives one contiguous block per quartet; otherwise it is the nbf^4 tensor. */
+int cuest_cuda_launch_eri(const DeviceBasis& db, const int* host_shell_L,
+                          const QuartetDev* host_quartets, int nq, bool fp32, int algo, bool packed,
+                          double* out);
 
 }  // namespace cuest
 
