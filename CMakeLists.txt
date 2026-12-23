@@ -118,10 +118,15 @@ if(CUEST_CUDA_AVAILABLE)
       CUDA_RESOLVE_DEVICE_SYMBOLS ON)
   target_compile_options(cuest_eri PRIVATE
       $<$<COMPILE_LANGUAGE:CUDA>:-lineinfo;-Xptxas;-v>)
+  # The register report must describe the same architecture as the library.
+  set(CUEST_PTXAS_ARCH)
+  if(CMAKE_CUDA_ARCHITECTURES MATCHES "^[0-9]+$")
+    set(CUEST_PTXAS_ARCH -arch=sm_${CMAKE_CUDA_ARCHITECTURES})
+  endif()
   # Capture real ptxas register/spill output at build time (Tier A/B).
   add_custom_target(cuest_ptxas_verbose ALL
     COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/results
-    COMMAND ${CMAKE_CUDA_COMPILER} -std=c++17 -lineinfo -Xptxas -v -c
+    COMMAND ${CMAKE_CUDA_COMPILER} -std=c++17 ${CUEST_PTXAS_ARCH} -lineinfo -Xptxas -v -c
             ${CMAKE_CURRENT_SOURCE_DIR}/src/cuda/cuest_kernels.cu
             -I${CMAKE_CURRENT_SOURCE_DIR}/src
             -I${CMAKE_CURRENT_SOURCE_DIR}/include

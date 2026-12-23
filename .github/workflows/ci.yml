@@ -56,7 +56,7 @@ jobs:
 
   cuda-compile-only:
     name: cuda-compile-only
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # NVIDIA has no CUDA 12.6 packages for 26.04
     steps:
       - uses: actions/checkout@v4
 

@@ -20,6 +20,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "python"))
+sys.path.insert(0, HERE)
 
 from cuest import Cuest  # noqa: E402
 
@@ -100,6 +101,30 @@ def main() -> int:
                                     rate_unit="integrals/s", repeats=0, screened_fraction="",
                                     quartets_screened="", quartets_total="", nbf=basis.nbf,
                                     speedup_vs_cpu1=NOT_MEASURED, status="not measured"))
+
+    # libcint through PySCF, same machine. s1 evaluates every element; s8 evaluates only the
+    # unique ones, as cuERI does, but leaves them packed instead of filling the full tensor.
+    from pyscf import lib as pyscf_lib
+
+    from validate_vs_pyscf import load_pyscf
+    for molecule, basis_name in cases:
+        mol = load_pyscf(os.path.join(ROOT, "data", "molecules", f"{molecule}.json"), basis_name)
+        base = lookup.get((molecule, basis_name, "eri", "fp64", "md"))
+        for symmetry in ("s1", "s8"):
+            times = []
+            for _ in range(4):
+                t0 = time.perf_counter()
+                mol.intor("int2e", aosym=symmetry)
+                times.append((time.perf_counter() - t0) * 1e3)
+            ms = statistics.median(times[1:])
+            raw.append(dict(backend=f"libcint-{pyscf_lib.num_threads()}threads",
+                            algorithm=symmetry, molecule=molecule, basis=basis_name,
+                            operation="eri", precision="fp64", median_ms=ms,
+                            rate=mol.nao ** 4 / (ms * 1e-3), rate_unit="integrals/s", repeats=3,
+                            screened_fraction="", quartets_screened="", quartets_total="",
+                            nbf=mol.nao,
+                            speedup_vs_cpu1=f"{base['median_ms'] / ms:.3f}" if base else "",
+                            status="measured"))
 
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     out = os.path.join(ROOT, "results", "benchmark.csv")

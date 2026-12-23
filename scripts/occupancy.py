@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Occupancy / register-pressure reporting.
 
-Tier A: runs Nsight Compute (ncu) per angular-momentum kernel and parses the
-        achieved occupancy, registers per thread, memory and SM throughput.
-Tier B: parses results/ptxas_verbose.txt for registers/thread, spill stores and
-        loads and computes the analytic occupancy for the target architecture.
+Tier A: ptxas report as below, plus one Nsight Compute (ncu) run when the
+        machine allows access to the hardware counters.
+Tier B: parses results/ptxas_verbose.txt for registers, stack frame and spills
+        per kernel and computes the occupancy limit for sm_80.
 Tier C: writes only "not measured" rows with the reason.
 
 Output: results/occupancy.csv (and, at Tier C, results/ptxas_verbose.txt with
@@ -45,83 +45,97 @@ def tier_of() -> str:
 
 
 def analytic_occupancy(regs_per_thread: int, smem_bytes: int = 0, block: int = 128) -> dict:
-    regs_block = ((regs_per_thread * block + SM80["reg_alloc_granularity"] - 1)
-                  // SM80["reg_alloc_granularity"]) * SM80["reg_alloc_granularity"]
+    """Upper bound on occupancy from registers, threads and shared memory."""
+    regs_block = -(-regs_per_thread // 8) * 8 * block  # allocated in steps of 8 per thread
     blocks_reg = SM80["regs_per_sm"] // regs_block
     blocks_thread = SM80["threads_per_sm"] // block
-    smem_block = ((smem_bytes + SM80["smem_alloc_granularity"] - 1)
-                  // SM80["smem_alloc_granularity"]) * SM80["smem_alloc_granularity"]
+    smem_block = -(-smem_bytes // SM80["smem_alloc_granularity"]) * SM80["smem_alloc_granularity"]
     blocks_smem = SM80["smem_per_sm"] // smem_block if smem_block > 0 else blocks_thread
     blocks = max(0, min(blocks_reg, blocks_thread, blocks_smem))
-    return dict(registers_per_thread=regs_per_thread, shared_memory_bytes=smem_bytes,
-                blocks_per_sm=blocks, threads_per_sm=blocks * block,
-                occupancy=(blocks * block) / SM80["threads_per_sm"])
+    return dict(blocks_per_sm=blocks, occupancy=(blocks * block) / SM80["threads_per_sm"])
+
+
+def kernel_label(mangled: str) -> str:
+    """'(dd|dd) fp64' for an ERI kernel, the plain function name for the others."""
+    m = re.search(r"cuest_eri_kernelI([df])Li(\d)ELi(\d)ELi(\d)ELi(\d)E", mangled)
+    if m:
+        am = ["spd"[int(x)] for x in m.groups()[1:]]
+        return f"({am[0]}{am[1]}|{am[2]}{am[3]}) {'fp64' if m.group(1) == 'd' else 'fp32'}"
+    m = re.search(r"\d+(cuest_\w+?_kernel)(I[df]E)?", mangled)
+    if not m:
+        return mangled
+    return m.group(1) + {"IdE": " fp64", "IfE": " fp32"}.get(m.group(2), "")
 
 
 def parse_ptxas(path: str) -> list[dict]:
-    out = []
     if not os.path.exists(path):
-        return out
-    text = open(path, encoding="utf-8", errors="replace").read()
-    for m in re.finditer(r"Function properties for (\S+)\n(.*?)(?=\n\s*\n|\Z)", text, re.S):
-        name, body = m.group(1), m.group(2)
-        regs = re.search(r"Used (\d+) registers", body)
-        spill_st = re.search(r"(\d+) bytes spill stores", body)
-        spill_ld = re.search(r"(\d+) bytes spill loads", body)
-        smem = re.search(r"(\d+) bytes smem", body)
-        out.append(dict(kernel=name, registers=int(regs.group(1)) if regs else 0,
-                        spill_stores=int(spill_st.group(1)) if spill_st else 0,
-                        spill_loads=int(spill_ld.group(1)) if spill_ld else 0,
-                        shared_memory=int(smem.group(1)) if smem else 0))
-    return out
+        return []
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    out = []
+    for entry in re.split(r"(?=Compiling entry function ')", text)[1:]:
+        name, arch = re.match(r"Compiling entry function '([^']+)' for '([^']+)'", entry).groups()
+
+        def value(pattern: str) -> int:
+            m = re.search(pattern, entry)
+            return int(m.group(1)) if m else 0
+
+        out.append(dict(kernel=kernel_label(name), arch=arch,
+                        registers=value(r"Used (\d+) registers"),
+                        stack=value(r"(\d+) bytes stack frame"),
+                        spill_stores=value(r"(\d+) bytes spill stores"),
+                        spill_loads=value(r"(\d+) bytes spill loads"),
+                        shared_memory=value(r"(\d+) bytes smem")))
+    return sorted(out, key=lambda k: k["kernel"])
+
+
+def run_ncu() -> str:
+    """Profile one ERI tensor with ncu. Returns why there are no counters, or ''."""
+    if shutil.which("ncu") is None:
+        return "ncu not installed"
+    out_csv = os.path.join(ROOT, "results", "ncu_eri.csv")
+    code = ("import sys; sys.path.insert(0, 'python'); from cuest import Cuest; lib = Cuest(); "
+            "assert lib.backend() == 'cuda'; "
+            "lib.eri_tensor(lib.basis('data/molecules/h2o.json', '6-31g*'))")
+    metrics = ("sm__warps_active.avg.pct_of_peak_sustained_active,"
+               "sass__inst_executed_local_loads,sass__inst_executed_local_stores")
+    proc = subprocess.run(["ncu", "--csv", "--metrics", metrics, sys.executable, "-c", code],
+                          capture_output=True, text=True, cwd=ROOT)
+    text = proc.stdout + proc.stderr
+    error = re.search(r"==ERROR==\s*(.+)", text)
+    if proc.returncode != 0 or error:
+        return "ncu: " + (error.group(1) if error else f"exit {proc.returncode}")
+    with open(out_csv, "w", encoding="utf-8") as fh:
+        fh.write(proc.stdout)
+    return ""
 
 
 def main() -> int:
     tier = tier_of()
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     rows = []
-    if tier == "A":
-        if shutil.which("ncu") is None:
-            tier = "B"
-        else:
-            # Measure the per-class ERI kernel with Nsight Compute.
-            exe = os.path.join(ROOT, "build", "bench", "bench_integrals")
-            metrics = ("sm__warps_active.avg.pct_of_peak_sustained_active,"
-                       "launch__registers_per_thread,"
-                       "gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed,"
-                       "sm__throughput.avg.pct_of_peak_sustained_elapsed")
-            for cls in CLASSES:
-                out_csv = os.path.join(ROOT, "results", f"ncu_{cls}.csv")
-                cmd = ["ncu", "--csv", "--metrics", metrics, "--kernel-name",
-                       f"cuest_eri_kernel.*", "-c", "1", "-o", out_csv, exe, "--quick"]
-                proc = subprocess.run(cmd, capture_output=True, text=True)
-                rows.append(dict(angular_class=cls, status="measured" if proc.returncode == 0
-                                 else "not measured (ncu run failed)",
-                                 registers_per_thread="", occupancy_pct="",
-                                 memory_throughput_pct="", sm_throughput_pct="",
-                                 spill_stores="", spill_loads="", blocks_per_sm="",
-                                 shared_memory_bytes="", note="ncu CSV: " + out_csv))
-    if tier == "B":
-        ptx = os.path.join(ROOT, "results", "ptxas_verbose.txt")
-        kernels = parse_ptxas(ptx)
-        for k in kernels:
-            occ = analytic_occupancy(k["registers"], k["shared_memory"], 128)
+    if tier in ("A", "B"):
+        blocked = run_ncu() if tier == "A" else "no GPU"
+        counters = f"not measured ({blocked})" if blocked else "see results/ncu_eri.csv"
+        for k in parse_ptxas(os.path.join(ROOT, "results", "ptxas_verbose.txt")):
+            occ = analytic_occupancy(k["registers"], k["shared_memory"])
             rows.append(dict(angular_class=k["kernel"], status="measured (ptxas)",
-                             registers_per_thread=k["registers"],
+                             arch=k["arch"], registers_per_thread=k["registers"],
+                             stack_frame_bytes=k["stack"],
                              occupancy_pct=f"{100 * occ['occupancy']:.2f}",
-                             memory_throughput_pct=NOT_MEASURED, sm_throughput_pct=NOT_MEASURED,
+                             memory_throughput_pct=counters, sm_throughput_pct=counters,
                              spill_stores=k["spill_stores"], spill_loads=k["spill_loads"],
                              blocks_per_sm=occ["blocks_per_sm"],
                              shared_memory_bytes=k["shared_memory"],
-                             note="analytic occupancy for sm_80"))
-        if not kernels:
+                             note="occupancy is the limit set by registers, not a counter"))
+        if not rows:
             tier = "C"
     if tier == "C":
         reason = ("Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; "
                   "no kernel was compiled or run, so registers, spills and occupancy do not exist")
         for cls in CLASSES:
-            rows.append(dict(angular_class=cls, status="not measured",
-                             registers_per_thread=NOT_MEASURED, occupancy_pct=NOT_MEASURED,
+            rows.append(dict(angular_class=cls, status="not measured", arch="",
+                             stack_frame_bytes=NOT_MEASURED, registers_per_thread=NOT_MEASURED, occupancy_pct=NOT_MEASURED,
                              memory_throughput_pct=NOT_MEASURED, sm_throughput_pct=NOT_MEASURED,
                              spill_stores=NOT_MEASURED, spill_loads=NOT_MEASURED,
                              blocks_per_sm=NOT_MEASURED, shared_memory_bytes=NOT_MEASURED,
