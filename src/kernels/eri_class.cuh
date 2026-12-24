@@ -67,11 +67,11 @@ CUEST_HD inline void cuest_boys_table(T x, const T* table, T* F) {
 
 /* ---- Index helpers ------------------------------------------------------- */
 
-constexpr int cuest_ncart(int l) {
+CUEST_HD constexpr int cuest_ncart(int l) {
   return (l + 1) * (l + 2) / 2;
 }
 /** @brief Number of (tx,ty,tz) with tx+ty+tz <= l. */
-constexpr int cuest_nherm(int l) {
+CUEST_HD constexpr int cuest_nherm(int l) {
   return (l + 1) * (l + 2) * (l + 3) / 6;
 }
 /** @brief Position of (tx,ty,tz) in a table ordered by total order. */
@@ -338,23 +338,23 @@ CUEST_HD inline void cuest_quartet_rys(const CuestPrimPair<T>* bra, int b0, int 
 /** @brief Pair classes ss, ps, pp, ds, dp, dd are 0..5. */
 constexpr int CUEST_NUM_PAIR_CLASSES = 6;
 constexpr int CUEST_NUM_ERI_CLASSES = 21;
-constexpr int cuest_pair_class(int la, int lb) {
+CUEST_HD constexpr int cuest_pair_class(int la, int lb) {
   return la * (la + 1) / 2 + lb;
 }
 /** @brief Class of a quartet whose bra pair class is not below its ket's. */
-constexpr int cuest_eri_class(int bra, int ket) {
+CUEST_HD constexpr int cuest_eri_class(int bra, int ket) {
   return bra * (bra + 1) / 2 + ket;
 }
 
 /** @brief X(class id, LA, LB, LC, LD) for every class. */
-#define CUEST_FOR_EACH_ERI_CLASS(X)                                                          \
-  X(0, 0, 0, 0, 0)                                                                           \
-  X(1, 1, 0, 0, 0)                                                                           \
-  X(2, 1, 0, 1, 0) X(3, 1, 1, 0, 0) X(4, 1, 1, 1, 0) X(5, 1, 1, 1, 1) X(6, 2, 0, 0, 0)       \
-      X(7, 2, 0, 1, 0) X(8, 2, 0, 1, 1) X(9, 2, 0, 2, 0) X(10, 2, 1, 0, 0) X(11, 2, 1, 1, 0) \
-          X(12, 2, 1, 1, 1) X(13, 2, 1, 2, 0) X(14, 2, 1, 2, 1) X(15, 2, 2, 0, 0)            \
-              X(16, 2, 2, 1, 0) X(17, 2, 2, 1, 1) X(18, 2, 2, 2, 0) X(19, 2, 2, 2, 1)        \
-                  X(20, 2, 2, 2, 2)
+#define CUEST_FOR_EACH_ERI_CLASS(X)                                                           \
+  X(0, 0, 0, 0, 0)                                                                            \
+  X(1, 1, 0, 0, 0)                                                                            \
+  X(2, 1, 0, 1, 0)                                                                            \
+  X(3, 1, 1, 0, 0) X(4, 1, 1, 1, 0) X(5, 1, 1, 1, 1) X(6, 2, 0, 0, 0) X(7, 2, 0, 1, 0)        \
+      X(8, 2, 0, 1, 1) X(9, 2, 0, 2, 0) X(10, 2, 1, 0, 0) X(11, 2, 1, 1, 0) X(12, 2, 1, 1, 1) \
+          X(13, 2, 1, 2, 0) X(14, 2, 1, 2, 1) X(15, 2, 2, 0, 0) X(16, 2, 2, 1, 0)             \
+              X(17, 2, 2, 1, 1) X(18, 2, 2, 2, 0) X(19, 2, 2, 2, 1) X(20, 2, 2, 2, 2)
 
 /** @brief Primitive quartets per thread; longer quartets are split over their bra. */
 constexpr int CUEST_TASK_PRIMS = 64;
