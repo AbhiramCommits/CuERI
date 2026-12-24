@@ -6,7 +6,8 @@
 
 #include <cuda_runtime.h>
 
-#include <cstdio>
+#include <algorithm>
+#include <cstddef>
 #include <vector>
 
 namespace cuest {
@@ -101,6 +102,11 @@ bool build_device_basis(const BasisData& basis, DeviceBuffers& buf, DeviceBasis&
   return true;
 }
 
+int class_id(const BasisData& basis, const QuartetDev& q) {
+  const auto L = [&](int s) { return basis.shells[static_cast<size_t>(s)].L; };
+  return ((L(q.i) * 3 + L(q.j)) * 3 + L(q.k)) * 3 + L(q.l);
+}
+
 }  // namespace
 
 cuestStatus_t cuda_one_electron(const BasisData& basis, int which, cuestPrecision_t precision,
@@ -144,31 +150,46 @@ cuestStatus_t cuda_schwarz(const BasisData& basis, double* q_pair) {
     cudaFree(d_q);
     return CUEST_INTERNAL_ERROR;
   }
-  cudaMemcpy(q_pair, d_q, sizeof(double) * n, cudaMemcpyDeviceToHost);
+  const cudaError_t copied = cudaMemcpy(q_pair, d_q, sizeof(double) * n, cudaMemcpyDeviceToHost);
   cudaFree(d_q);
-  return CUEST_SUCCESS;
+  return copied == cudaSuccess ? CUEST_SUCCESS : CUEST_INTERNAL_ERROR;
 }
 
 cuestStatus_t cuda_eri_tensor(const BasisData& basis, cuestPrecision_t precision,
                               cuestEriAlgo_t algo, double screen_tol, double* eri,
                               cuestEriStats_t* stats) {
+  if (!eri)
+    return CUEST_INVALID_VALUE;
   DeviceBuffers buf;
   DeviceBasis db;
   if (!build_device_basis(basis, buf, db))
     return CUEST_OUT_OF_MEMORY;
 
-  std::vector<ShellPair> pairs;
-  build_shell_pairs(basis, pairs, algo);
-  std::vector<QuartetDev> quartets;
+  std::vector<double> bounds;
+  const size_t nsh = static_cast<size_t>(basis.nshells);
+  if (screen_tol > 0.0) {
+    bounds.resize(nsh * nsh);
+    const cuestStatus_t st = cuda_schwarz(basis, bounds.data());
+    if (st != CUEST_SUCCESS)
+      return st;
+  }
+  std::vector<QuartetDev> pairs; /* only i and j are used */
+  for (int i = 0; i < basis.nshells; ++i)
+    for (int j = 0; j <= i; ++j)
+      pairs.push_back({i, j, 0, 0});
+  std::vector<QuartetClass> classes(CUEST_NUM_CLASSES);
   size_t total = 0, screened = 0;
   for (size_t a = 0; a < pairs.size(); ++a) {
     for (size_t b = 0; b <= a; ++b) {
       ++total;
-      if (screen_tol > 0.0 && pairs[a].q * pairs[b].q < screen_tol) {
+      const QuartetDev q{pairs[a].i, pairs[a].j, pairs[b].i, pairs[b].j};
+      if (screen_tol > 0.0 && bounds[static_cast<size_t>(q.i) * nsh + q.j] *
+                                      bounds[static_cast<size_t>(q.k) * nsh + q.l] <
+                                  screen_tol) {
         ++screened;
         continue;
       }
-      quartets.push_back({pairs[a].i, pairs[a].j, pairs[b].i, pairs[b].j});
+      classes[static_cast<size_t>(class_id(basis, q))].quartets.push_back(q);
     }
   }
 
@@ -181,20 +202,23 @@ cuestStatus_t cuda_eri_tensor(const BasisData& basis, cuestPrecision_t precision
   cudaEventCreate(&start);
   cudaEventCreate(&stop);
   cudaEventRecord(start);
-  size_t ignored = 0;
   const int rc =
-      cuest_cuda_launch_eri(db, quartets.data(), static_cast<int>(quartets.size()),
-                            precision == CUEST_FP32, static_cast<int>(algo), d_eri, &ignored);
+      cuest_cuda_launch_eri(db, classes, precision == CUEST_FP32, static_cast<int>(algo), d_eri);
   cudaEventRecord(stop);
   cudaEventSynchronize(stop);
   float ms = 0.0f;
   cudaEventElapsedTime(&ms, start, stop);
+  cudaEventDestroy(start);
+  cudaEventDestroy(stop);
   if (rc != 0) {
     cudaFree(d_eri);
     return CUEST_INTERNAL_ERROR;
   }
-  cudaMemcpy(eri, d_eri, sizeof(double) * n * n * n * n, cudaMemcpyDeviceToHost);
+  const cudaError_t copied =
+      cudaMemcpy(eri, d_eri, sizeof(double) * n * n * n * n, cudaMemcpyDeviceToHost);
   cudaFree(d_eri);
+  if (copied != cudaSuccess)
+    return CUEST_INTERNAL_ERROR;
   if (stats) {
     stats->quartets_total = total;
     stats->quartets_screened = screened;
@@ -208,17 +232,50 @@ cuestStatus_t cuda_eri_tensor(const BasisData& basis, cuestPrecision_t precision
 cuestStatus_t cuda_eri_batch(const BasisData& basis, const cuestQuartet_t* quartets, int nquartets,
                              cuestPrecision_t precision, cuestEriAlgo_t algo, double* out,
                              const size_t* offsets) {
-  (void)basis;
-  (void)quartets;
-  (void)nquartets;
-  (void)precision;
-  (void)algo;
-  (void)out;
-  (void)offsets;
-  /* The batch entry point packs variable-size blocks contiguously, which the
-     scatter-based device kernel does not produce.  The CPU backend implements
-     it; the CUDA backend reports the gap instead of returning wrong data. */
-  return CUEST_NOT_SUPPORTED;
+  if (nquartets < 0 || (nquartets > 0 && (!quartets || !out)))
+    return CUEST_INVALID_VALUE;
+  if (nquartets == 0)
+    return CUEST_SUCCESS;
+  std::vector<QuartetClass> classes(CUEST_NUM_CLASSES);
+  /* Blocks are back to back in input order on the device, whatever the caller's
+     offsets are. */
+  std::vector<size_t> start(static_cast<size_t>(nquartets) + 1, 0);
+  for (int iq = 0; iq < nquartets; ++iq) {
+    const QuartetDev q{quartets[iq].i, quartets[iq].j, quartets[iq].k, quartets[iq].l};
+    size_t size = 1;
+    for (const int id : {q.i, q.j, q.k, q.l}) {
+      if (id < 0 || id >= basis.nshells)
+        return CUEST_INVALID_VALUE;
+      const PrimShell& s = basis.shells[static_cast<size_t>(id)];
+      size *= static_cast<size_t>(s.nctr) * s.ncomp();
+    }
+    QuartetClass& c = classes[static_cast<size_t>(class_id(basis, q))];
+    c.quartets.push_back(q);
+    c.offsets.push_back(start[iq]);
+    start[iq + 1] = start[iq] + size;
+  }
+
+  DeviceBuffers buf;
+  DeviceBasis db;
+  if (!build_device_basis(basis, buf, db))
+    return CUEST_OUT_OF_MEMORY;
+  const size_t bytes = sizeof(double) * start.back();
+  double* d_out = nullptr;
+  if (cudaMalloc(&d_out, bytes) != cudaSuccess)
+    return CUEST_OUT_OF_MEMORY;
+  bool ok = cuest_cuda_launch_eri(db, classes, precision == CUEST_FP32, static_cast<int>(algo),
+                                  d_out) == 0;
+  if (ok && !offsets) {
+    ok = cudaMemcpy(out, d_out, bytes, cudaMemcpyDeviceToHost) == cudaSuccess;
+  } else if (ok) {
+    std::vector<double> packed(start.back());
+    ok = cudaMemcpy(packed.data(), d_out, bytes, cudaMemcpyDeviceToHost) == cudaSuccess;
+    for (int iq = 0; ok && iq < nquartets; ++iq)
+      std::copy(packed.begin() + static_cast<std::ptrdiff_t>(start[iq]),
+                packed.begin() + static_cast<std::ptrdiff_t>(start[iq + 1]), out + offsets[iq]);
+  }
+  cudaFree(d_out);
+  return ok ? CUEST_SUCCESS : CUEST_INTERNAL_ERROR;
 }
 
 }  // namespace cuest

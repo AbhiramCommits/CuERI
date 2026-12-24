@@ -103,7 +103,7 @@ def main() -> int:
                                  shared_memory_bytes="", note="ncu CSV: " + out_csv))
     if tier == "B":
         ptx = os.path.join(ROOT, "results", "ptxas_verbose.txt")
-        kernels = parse_ptx(ptx)
+        kernels = parse_ptxas(ptx)
         for k in kernels:
             occ = analytic_occupancy(k["registers"], k["shared_memory"], 128)
             rows.append(dict(angular_class=k["kernel"], status="measured (ptxas)",

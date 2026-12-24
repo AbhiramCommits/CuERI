@@ -8,7 +8,7 @@ function(cuest_add_test name)
       ${CMAKE_SOURCE_DIR}/src)
   target_compile_definitions(${name} PRIVATE
       CUEST_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
-      CUEST_EXPECT_CPU_ONLY=$<BOOL:${CUEST_CUDA_AVAILABLE}>0
+      CUEST_EXPECT_CPU_ONLY=$<NOT:$<BOOL:${CUEST_CUDA_AVAILABLE}>>
       CUEST_HAS_CUDA=$<BOOL:${CUEST_CUDA_AVAILABLE}>)
   target_compile_options(${name} PRIVATE -Wall -Wextra)
   add_test(NAME ${name} COMMAND ${name})
