@@ -78,18 +78,22 @@ def main() -> int:
                     lib.set_eri_algo(algo)
                     for _ in range(1):
                         lib.eri_tensor(basis, precision, 1e-10)
-                    times = []
+                    times, kernel_times = [], []
                     for _ in range(3):
                         t0 = time.perf_counter()
-                        lib.eri_tensor(basis, precision, 1e-10)
+                        _, st = lib.eri_tensor(basis, precision, 1e-10, want_stats=True)
                         times.append((time.perf_counter() - t0) * 1e3)
+                        kernel_times.append(st.kernel_ms)
                     ms = statistics.median(times)
                     base = lookup.get((molecule, basis_name, "eri", pname, algo))
                     raw.append(dict(backend=f"cuda-{precision}", algorithm=algo, molecule=molecule,
                                     basis=basis_name, operation="eri", precision=pname,
                                     median_ms=ms, rate=basis.nbf ** 4 / (ms * 1e-3),
-                                    rate_unit="integrals/s", repeats=3, screened_fraction="",
-                                    quartets_screened="", quartets_total="", nbf=basis.nbf,
+                                    rate_unit="integrals/s", repeats=3,
+                                    screened_fraction=st.quartets_screened / st.quartets_total,
+                                    quartets_screened=st.quartets_screened,
+                                    quartets_total=st.quartets_total, nbf=basis.nbf,
+                                    kernel_ms=statistics.median(kernel_times),
                                     speedup_vs_cpu1=(
                                         f"{base['median_ms'] / ms:.3f}" if base else ""),
                                     status="measured"))
@@ -101,10 +105,31 @@ def main() -> int:
                                     quartets_screened="", quartets_total="", nbf=basis.nbf,
                                     speedup_vs_cpu1=NOT_MEASURED, status="not measured"))
 
+    # PySCF/libcint on the same machine, for the same full Cartesian tensor
+    try:
+        from validate_vs_pyscf import load_pyscf
+        from pyscf import lib as pyscf_lib
+    except ImportError:
+        print("[bench] PySCF not installed; no libcint rows")
+    else:
+        for molecule, basis_name in cases:
+            mol = load_pyscf(os.path.join(ROOT, "data", "molecules", f"{molecule}.json"), basis_name)
+            mol.intor("int2e")
+            times = []
+            for _ in range(3):
+                t0 = time.perf_counter()
+                mol.intor("int2e")
+                times.append((time.perf_counter() - t0) * 1e3)
+            ms = statistics.median(times)
+            raw.append(dict(backend=f"libcint-{pyscf_lib.num_threads()}threads", algorithm="libcint",
+                            molecule=molecule, basis=basis_name, operation="eri", precision="fp64",
+                            median_ms=ms, rate=mol.nao ** 4 / (ms * 1e-3), rate_unit="integrals/s",
+                            repeats=3, nbf=mol.nao, status="measured"))
+
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     out = os.path.join(ROOT, "results", "benchmark.csv")
     fields = ["backend", "algorithm", "molecule", "basis", "operation", "precision", "median_ms",
-              "rate", "rate_unit", "repeats", "speedup_vs_cpu1", "screened_fraction",
+              "kernel_ms", "rate", "rate_unit", "repeats", "speedup_vs_cpu1", "screened_fraction",
               "quartets_screened", "quartets_total", "nbf", "status"]
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
