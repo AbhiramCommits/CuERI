@@ -72,6 +72,7 @@ set(CUEST_SOURCES
     src/basis_loader.cpp
     src/one_electron.cpp
     src/eri_cpu.cpp
+    src/eri_plan.cpp
     src/reference/ref_one_electron.cpp)
 
 if(CUEST_CUDA_AVAILABLE)
