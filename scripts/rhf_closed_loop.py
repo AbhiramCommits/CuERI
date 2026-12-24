@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "python"))
 
 from cuest import Cuest  # noqa: E402
 
-CASES = [("h2o", "sto-3g"), ("h2o", "6-31g")]
+CASES = [(m, b) for m in ("h2o", "ch4", "benzene") for b in ("sto-3g", "6-31g", "6-31g*")]
 
 
 def nuclear_repulsion(charges, xyz):
@@ -77,24 +77,24 @@ def main() -> int:
         nelec = sum(charges)
         enuc = nuclear_repulsion(charges, xyz)
         basis = lib.basis(molpath, basis_name)
-        S = lib.overlap(basis)
-        T = lib.kinetic(basis)
-        V = lib.nuclear(basis)
-        eri = lib.eri_tensor(basis, screen_tol=1e-12)
-        e_cueri, nit, conv = rhf(S, T, V, eri, nelec, enuc)
         atoms = [(z, tuple(x)) for z, x in zip(charges, xyz)]
         mol = gto.M(atom=atoms, basis=basis_name, unit="Bohr", verbose=0, cart=True)
         mf = scf.RHF(mol)
         mf.conv_tol = 1e-12
         mf.verbose = 0
         e_pyscf = mf.kernel()
-        delta = abs(e_cueri - e_pyscf)
-        rows.append(dict(molecule=molecule, basis=basis_name, nbf=basis.nbf, n_elec=nelec,
-                         n_iter=nit, e_cueri=e_cueri, e_pyscf=e_pyscf,
-                         abs_delta_hartree=delta, converged=conv,
-                         reference_source=f"PySCF RHF {pyscf.__version__}"))
-        print(f"[rhf] {molecule}/{basis_name}: E(cuERI)={e_cueri:.12f}  "
-              f"E(PySCF)={e_pyscf:.12f}  |dE|={delta:.3e}  ({nit} it, conv={conv})")
+        # fp32: single-precision two-electron integrals, the rest in double.
+        for precision in ("fp64", "fp32"):
+            eri = lib.eri_tensor(basis, precision, screen_tol=1e-12)
+            e_cueri, nit, conv = rhf(lib.overlap(basis), lib.kinetic(basis), lib.nuclear(basis),
+                                     eri, nelec, enuc)
+            delta = abs(e_cueri - e_pyscf)
+            rows.append(dict(backend=lib.backend(), eri_precision=precision, molecule=molecule,
+                             basis=basis_name, nbf=basis.nbf, n_elec=nelec, n_iter=nit,
+                             e_cueri=e_cueri, e_pyscf=e_pyscf, abs_delta_hartree=delta,
+                             converged=conv, reference_source=f"PySCF RHF {pyscf.__version__}"))
+            print(f"[rhf] {molecule}/{basis_name} {precision}: E(cuERI)={e_cueri:.12f}  "
+                  f"E(PySCF)={e_pyscf:.12f}  |dE|={delta:.3e}  ({nit} it, conv={conv})", flush=True)
     os.makedirs("results", exist_ok=True)
     with open("results/rhf_closed_loop.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))

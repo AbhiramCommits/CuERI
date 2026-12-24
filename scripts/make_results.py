@@ -3,7 +3,7 @@
 
 No number is typed by hand: every value is read from a CSV or JSON produced by
 an earlier script in this repository.  Missing measurements are carried through
-verbatim as "not measured (no GPU on build machine)".
+as "not measured".
 """
 from __future__ import annotations
 
@@ -91,11 +91,11 @@ def main() -> int:
     if rows:
         A("## RHF closed loop (cuERI integrals only)")
         A("")
-        A("| molecule | basis | nbf | electrons | SCF iterations | E(cuERI) / Ha | "
+        A("| molecule | basis | ERI precision | nbf | electrons | SCF iterations | E(cuERI) / Ha | "
           "E(PySCF) / Ha | abs delta / Ha |")
-        A("|---|---|---|---|---|---|---|---|")
+        A("|---|---|---|---|---|---|---|---|---|")
         for r in rows:
-            A(f"| {r['molecule']} | {r['basis']} | {r['nbf']} | {r['n_elec']} | {r['n_iter']} | "
+            A(f"| {r['molecule']} | {r['basis']} | {r['eri_precision']} | {r['nbf']} | {r['n_elec']} | {r['n_iter']} | "
               f"{float(r['e_cueri']):.12f} | {float(r['e_pyscf']):.12f} | "
               f"{fmt(r['abs_delta_hartree'])} |")
         A("")
@@ -201,10 +201,28 @@ def main() -> int:
                   f"{float(ryr['median_ms']):.2f} | "
                   f"{float(ryr['median_ms']) / float(mdr['median_ms']):.2f} |")
         A("")
-        cuda = [r for r in rows if r["backend"].startswith("cuda-")]
-        n_meas = sum(1 for r in cuda if r["status"] == "measured")
-        A(f"CUDA rows: {n_meas} measured, {len(cuda) - n_meas} not measured. "
-          "Unmeasured cells read \"not measured (no GPU on build machine)\".")
+        gpu = {(r["molecule"], r["basis"], r["algorithm"], r["precision"]): r for r in measured
+               if r["backend"].startswith("cuda-")}
+        libcint = {(r["molecule"], r["basis"]): r for r in measured if r["algorithm"] == "libcint"}
+        if gpu:
+            A("CUDA (times include transfers; the kernel column does not), ms:")
+            A("")
+            A("| molecule | basis | MD fp64 | kernel only | Rys fp64 | MD fp32 | Rys fp32 | "
+              "cpu-openmp fp64 | libcint fp64 |")
+            A("|---|---|---|---|---|---|---|---|---|")
+            for mol, bas in cases:
+                md = gpu[(mol, bas, "md", "fp64")]
+                cells = [md["median_ms"], md["kernel_ms"]]
+                cells += [gpu[(mol, bas) + k]["median_ms"]
+                          for k in (("rys", "fp64"), ("md", "fp32"), ("rys", "fp32"))]
+                cells += [next(r["median_ms"] for r in measured
+                               if (r["molecule"], r["basis"], r["operation"], r["precision"],
+                                   r["algorithm"], r["backend"])
+                               == (mol, bas, "eri", "fp64", "md", "cpu-openmp"))]
+                cells += [libcint[(mol, bas)]["median_ms"]] if (mol, bas) in libcint else []
+                A(f"| {mol} | {bas} | " + " | ".join(f"{float(c):.2f}" for c in cells) + " |")
+        else:
+            A("CUDA: not measured (no GPU).")
         A("")
 
     # ---------------- occupancy ----------------
@@ -212,27 +230,14 @@ def main() -> int:
     if rows:
         A("## Registers and occupancy per angular-momentum class")
         A("")
-        statuses = sorted({r["status"] for r in rows})
-        A(f"Rows: {len(rows)}; statuses: {', '.join(statuses)}.")
+        A("Compiler figures (ptxas). The occupancy is the limit set by the registers, "
+          "not a measurement.")
         A("")
-        if all(r["status"] == "not measured" for r in rows):
-            A("| angular class | status | registers/thread | occupancy | memory throughput | "
-              "SM throughput |")
-            A("|---|---|---|---|---|---|")
-            for r in rows:
-                A(f"| {r['angular_class']} | {r['status']} | {r['registers_per_thread'] or '-'} | "
-                  f"{r['occupancy_pct'] or '-'} | {r['memory_throughput_pct'] or '-'} | "
-                  f"{r['sm_throughput_pct'] or '-'} |")
-            A("")
-            A(f"Reason: {rows[0]['note']}.")
-        else:
-            A("| angular class | status | registers/thread | occupancy % | spill stores | "
-              "spill loads | blocks/SM |")
-            A("|---|---|---|---|---|---|---|")
-            for r in rows:
-                A(f"| {r['angular_class']} | {r['status']} | {r['registers_per_thread']} | "
-                  f"{r['occupancy_pct']} | {r['spill_stores']} | {r['spill_loads']} | "
-                  f"{r['blocks_per_sm']} |")
+        A("| class | precision | architecture | registers/thread | stack bytes/thread | "
+          "spill stores | spill loads | occupancy limit % |")
+        A("|---|---|---|---|---|---|---|---|")
+        for r in rows:
+            A("| " + " | ".join(v.replace("|", ",") for v in r.values()) + " |")
         A("")
 
     A("## Generated figures")

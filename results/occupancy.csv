@@ -1,21 +1,163 @@
-angular_class,status,registers_per_thread,occupancy_pct,memory_throughput_pct,sm_throughput_pct,spill_stores,spill_loads,blocks_per_sm,shared_memory_bytes,note
-ss-ss,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-ss-sp,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-ss-pp,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-sp-sp,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-sp-pp,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-pp-pp,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-ss-sd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-sp-sd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-pp-sd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-sd-sd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-ss-pd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-sp-pd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-pp-pd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-pd-pd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-ss-dd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-sp-dd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-pp-dd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-sd-dd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-pd-dd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
-dd-dd,not measured,not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),not measured (no GPU on build machine),"Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist"
+angular_class,precision,architecture,registers_per_thread,stack_bytes_per_thread,spill_store_bytes,spill_load_bytes,occupancy_limit_pct
+dd|dd,fp32,sm_86,128,9728,0,0,25.0
+dd|dp,fp32,sm_86,128,9728,0,0,25.0
+dd|ds,fp32,sm_86,104,9728,0,0,25.0
+dd|pd,fp32,sm_86,128,9728,0,0,25.0
+dd|pp,fp32,sm_86,128,9728,0,0,25.0
+dd|ps,fp32,sm_86,104,9728,0,0,25.0
+dd|sd,fp32,sm_86,98,9728,0,0,25.0
+dd|sp,fp32,sm_86,98,9728,0,0,25.0
+dd|ss,fp32,sm_86,96,9728,0,0,31.25
+dp|dd,fp32,sm_86,128,9728,0,0,25.0
+dp|dp,fp32,sm_86,128,9728,0,0,25.0
+dp|ds,fp32,sm_86,104,9728,0,0,25.0
+dp|pd,fp32,sm_86,128,9728,0,0,25.0
+dp|pp,fp32,sm_86,128,9728,0,0,25.0
+dp|ps,fp32,sm_86,104,9728,0,0,25.0
+dp|sd,fp32,sm_86,98,9728,0,0,25.0
+dp|sp,fp32,sm_86,98,9728,0,0,25.0
+dp|ss,fp32,sm_86,96,9728,0,0,31.25
+ds|dd,fp32,sm_86,100,9728,0,0,25.0
+ds|dp,fp32,sm_86,100,9728,0,0,25.0
+ds|ds,fp32,sm_86,98,9728,0,0,25.0
+ds|pd,fp32,sm_86,100,9728,0,0,25.0
+ds|pp,fp32,sm_86,100,9728,0,0,25.0
+ds|ps,fp32,sm_86,98,9728,0,0,25.0
+ds|sd,fp32,sm_86,96,9728,0,0,31.25
+ds|sp,fp32,sm_86,96,9728,0,0,31.25
+ds|ss,fp32,sm_86,96,9728,0,0,31.25
+pd|dd,fp32,sm_86,128,9728,0,0,25.0
+pd|dp,fp32,sm_86,128,9728,0,0,25.0
+pd|ds,fp32,sm_86,104,9728,0,0,25.0
+pd|pd,fp32,sm_86,128,9728,0,0,25.0
+pd|pp,fp32,sm_86,128,9728,0,0,25.0
+pd|ps,fp32,sm_86,104,9728,0,0,25.0
+pd|sd,fp32,sm_86,98,9728,0,0,25.0
+pd|sp,fp32,sm_86,98,9728,0,0,25.0
+pd|ss,fp32,sm_86,96,9728,0,0,31.25
+pp|dd,fp32,sm_86,128,9728,0,0,25.0
+pp|dp,fp32,sm_86,128,9728,0,0,25.0
+pp|ds,fp32,sm_86,104,9728,0,0,25.0
+pp|pd,fp32,sm_86,128,9728,0,0,25.0
+pp|pp,fp32,sm_86,128,9728,0,0,25.0
+pp|ps,fp32,sm_86,104,9728,0,0,25.0
+pp|sd,fp32,sm_86,98,9728,0,0,25.0
+pp|sp,fp32,sm_86,98,9728,0,0,25.0
+pp|ss,fp32,sm_86,96,9728,0,0,31.25
+ps|dd,fp32,sm_86,100,9728,0,0,25.0
+ps|dp,fp32,sm_86,100,9728,0,0,25.0
+ps|ds,fp32,sm_86,98,9728,0,0,25.0
+ps|pd,fp32,sm_86,100,9728,0,0,25.0
+ps|pp,fp32,sm_86,100,9728,0,0,25.0
+ps|ps,fp32,sm_86,98,9728,0,0,25.0
+ps|sd,fp32,sm_86,96,9728,0,0,31.25
+ps|sp,fp32,sm_86,96,9728,0,0,31.25
+ps|ss,fp32,sm_86,96,9728,0,0,31.25
+sd|dd,fp32,sm_86,98,9728,0,0,25.0
+sd|dp,fp32,sm_86,98,9728,0,0,25.0
+sd|ds,fp32,sm_86,98,9728,0,0,25.0
+sd|pd,fp32,sm_86,98,9728,0,0,25.0
+sd|pp,fp32,sm_86,98,9728,0,0,25.0
+sd|ps,fp32,sm_86,98,9728,0,0,25.0
+sd|sd,fp32,sm_86,96,9728,0,0,31.25
+sd|sp,fp32,sm_86,96,9728,0,0,31.25
+sd|ss,fp32,sm_86,96,9728,0,0,31.25
+sp|dd,fp32,sm_86,98,9728,0,0,25.0
+sp|dp,fp32,sm_86,98,9728,0,0,25.0
+sp|ds,fp32,sm_86,98,9728,0,0,25.0
+sp|pd,fp32,sm_86,98,9728,0,0,25.0
+sp|pp,fp32,sm_86,98,9728,0,0,25.0
+sp|ps,fp32,sm_86,98,9728,0,0,25.0
+sp|sd,fp32,sm_86,96,9728,0,0,31.25
+sp|sp,fp32,sm_86,96,9728,0,0,31.25
+sp|ss,fp32,sm_86,96,9728,0,0,31.25
+ss|dd,fp32,sm_86,96,9728,0,0,31.25
+ss|dp,fp32,sm_86,96,9728,0,0,31.25
+ss|ds,fp32,sm_86,96,9728,0,0,31.25
+ss|pd,fp32,sm_86,96,9728,0,0,31.25
+ss|pp,fp32,sm_86,96,9728,0,0,31.25
+ss|ps,fp32,sm_86,96,9728,0,0,31.25
+ss|sd,fp32,sm_86,95,9728,0,0,31.25
+ss|sp,fp32,sm_86,95,9728,0,0,31.25
+ss|ss,fp32,sm_86,95,9808,0,0,31.25
+dd|dd,fp64,sm_86,157,18656,0,0,18.75
+dd|dp,fp64,sm_86,157,18656,0,0,18.75
+dd|ds,fp64,sm_86,154,18656,0,0,18.75
+dd|pd,fp64,sm_86,157,18656,0,0,18.75
+dd|pp,fp64,sm_86,157,18656,0,0,18.75
+dd|ps,fp64,sm_86,154,18656,0,0,18.75
+dd|sd,fp64,sm_86,153,18656,0,0,18.75
+dd|sp,fp64,sm_86,153,18656,0,0,18.75
+dd|ss,fp64,sm_86,128,18656,0,0,25.0
+dp|dd,fp64,sm_86,157,18656,0,0,18.75
+dp|dp,fp64,sm_86,157,18656,0,0,18.75
+dp|ds,fp64,sm_86,154,18656,0,0,18.75
+dp|pd,fp64,sm_86,157,18656,0,0,18.75
+dp|pp,fp64,sm_86,157,18656,0,0,18.75
+dp|ps,fp64,sm_86,154,18656,0,0,18.75
+dp|sd,fp64,sm_86,153,18656,0,0,18.75
+dp|sp,fp64,sm_86,153,18656,0,0,18.75
+dp|ss,fp64,sm_86,128,18656,0,0,25.0
+ds|dd,fp64,sm_86,153,18656,0,0,18.75
+ds|dp,fp64,sm_86,153,18656,0,0,18.75
+ds|ds,fp64,sm_86,130,18656,0,0,18.75
+ds|pd,fp64,sm_86,153,18656,0,0,18.75
+ds|pp,fp64,sm_86,153,18656,0,0,18.75
+ds|ps,fp64,sm_86,130,18656,0,0,18.75
+ds|sd,fp64,sm_86,128,18656,0,0,25.0
+ds|sp,fp64,sm_86,128,18656,0,0,25.0
+ds|ss,fp64,sm_86,128,18656,0,0,25.0
+pd|dd,fp64,sm_86,157,18656,0,0,18.75
+pd|dp,fp64,sm_86,157,18656,0,0,18.75
+pd|ds,fp64,sm_86,154,18656,0,0,18.75
+pd|pd,fp64,sm_86,157,18656,0,0,18.75
+pd|pp,fp64,sm_86,157,18656,0,0,18.75
+pd|ps,fp64,sm_86,154,18656,0,0,18.75
+pd|sd,fp64,sm_86,153,18656,0,0,18.75
+pd|sp,fp64,sm_86,153,18656,0,0,18.75
+pd|ss,fp64,sm_86,128,18656,0,0,25.0
+pp|dd,fp64,sm_86,157,18656,0,0,18.75
+pp|dp,fp64,sm_86,157,18656,0,0,18.75
+pp|ds,fp64,sm_86,154,18656,0,0,18.75
+pp|pd,fp64,sm_86,157,18656,0,0,18.75
+pp|pp,fp64,sm_86,157,18656,0,0,18.75
+pp|ps,fp64,sm_86,154,18656,0,0,18.75
+pp|sd,fp64,sm_86,153,18656,0,0,18.75
+pp|sp,fp64,sm_86,153,18656,0,0,18.75
+pp|ss,fp64,sm_86,128,18656,0,0,25.0
+ps|dd,fp64,sm_86,153,18656,0,0,18.75
+ps|dp,fp64,sm_86,153,18656,0,0,18.75
+ps|ds,fp64,sm_86,130,18656,0,0,18.75
+ps|pd,fp64,sm_86,153,18656,0,0,18.75
+ps|pp,fp64,sm_86,153,18656,0,0,18.75
+ps|ps,fp64,sm_86,130,18656,0,0,18.75
+ps|sd,fp64,sm_86,128,18656,0,0,25.0
+ps|sp,fp64,sm_86,128,18656,0,0,25.0
+ps|ss,fp64,sm_86,128,18656,0,0,25.0
+sd|dd,fp64,sm_86,154,18656,0,0,18.75
+sd|dp,fp64,sm_86,154,18656,0,0,18.75
+sd|ds,fp64,sm_86,128,18656,0,0,25.0
+sd|pd,fp64,sm_86,154,18656,0,0,18.75
+sd|pp,fp64,sm_86,154,18656,0,0,18.75
+sd|ps,fp64,sm_86,128,18656,0,0,25.0
+sd|sd,fp64,sm_86,130,18656,0,0,18.75
+sd|sp,fp64,sm_86,130,18656,0,0,18.75
+sd|ss,fp64,sm_86,128,18656,0,0,25.0
+sp|dd,fp64,sm_86,154,18656,0,0,18.75
+sp|dp,fp64,sm_86,154,18656,0,0,18.75
+sp|ds,fp64,sm_86,128,18656,0,0,25.0
+sp|pd,fp64,sm_86,154,18656,0,0,18.75
+sp|pp,fp64,sm_86,154,18656,0,0,18.75
+sp|ps,fp64,sm_86,128,18656,0,0,25.0
+sp|sd,fp64,sm_86,130,18656,0,0,18.75
+sp|sp,fp64,sm_86,130,18656,0,0,18.75
+sp|ss,fp64,sm_86,128,18656,0,0,25.0
+ss|dd,fp64,sm_86,128,18656,0,0,25.0
+ss|dp,fp64,sm_86,128,18656,0,0,25.0
+ss|ds,fp64,sm_86,126,18656,0,0,25.0
+ss|pd,fp64,sm_86,128,18656,0,0,25.0
+ss|pp,fp64,sm_86,128,18656,0,0,25.0
+ss|ps,fp64,sm_86,126,18656,0,0,25.0
+ss|sd,fp64,sm_86,128,18656,0,0,25.0
+ss|sp,fp64,sm_86,128,18656,0,0,25.0
+ss|ss,fp64,sm_86,127,18736,0,0,25.0

@@ -52,8 +52,17 @@ struct QuartetDev {
 int cuest_cuda_launch_one_electron(const DeviceBasis& db, int which, bool fp32, double* out, int ld,
                                    int nwork);
 int cuest_cuda_launch_schwarz(const DeviceBasis& db, double* q_pair);
-int cuest_cuda_launch_eri(const DeviceBasis& db, const QuartetDev* host_quartets, int nq, bool fp32,
-                          int algo, double* eri, size_t* screened_out);
+/** @brief Quartets of one angular-momentum class, id ((la*3+lb)*3+lc)*3+ld. */
+struct QuartetClass {
+  std::vector<QuartetDev> quartets;
+  std::vector<size_t> offsets; /**< Batch only: position of each packed block. */
+};
+constexpr int CUEST_NUM_CLASSES = 81;
+
+/* With offsets the blocks are packed into out, otherwise they are scattered into
+   the nbf^4 tensor.  Returns once every kernel has finished. */
+int cuest_cuda_launch_eri(const DeviceBasis& db, const std::vector<QuartetClass>& classes,
+                          bool fp32, int algo, double* out);
 
 }  // namespace cuest
 

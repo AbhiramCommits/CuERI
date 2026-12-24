@@ -1,145 +1,153 @@
-backend,algorithm,molecule,basis,operation,precision,median_ms,rate,rate_unit,repeats,speedup_vs_cpu1,screened_fraction,quartets_screened,quartets_total,nbf,status
-cpu-1thread,md,h2,sto-3g,overlap,fp64,0.001125,3555555.555556,matrix-elements/s,3,1.000,0.0,0,0,2,measured
-cpu-1thread,md,h2,sto-3g,kinetic,fp64,0.001958,2042900.919305,matrix-elements/s,3,1.000,0.0,0,0,2,measured
-cpu-1thread,md,h2,sto-3g,nuclear,fp64,0.00575,695652.173913,matrix-elements/s,3,1.000,0.0,0,0,2,measured
-cpu-1thread,md,h2,sto-3g,eri,fp64,0.220625,72521.246459,integrals/s,3,1.000,0.0,0,6,2,measured
-cpu-1thread,rys,h2,sto-3g,eri,fp64,0.23325,68595.927117,integrals/s,3,1.000,0.0,0,6,2,measured
-cpu-1thread,md,h2,sto-3g,eri,fp32,0.160917,99430.141004,integrals/s,3,1.000,0.0,0,6,2,measured
-cpu-1thread,rys,h2,sto-3g,eri,fp32,0.17375,92086.330935,integrals/s,3,1.000,0.0,0,6,2,measured
-cpu-openmp,md,h2,sto-3g,overlap,fp64,0.026625,150234.741784,matrix-elements/s,3,0.042,0.0,0,0,2,measured
-cpu-openmp,md,h2,sto-3g,kinetic,fp64,0.02525,158415.841584,matrix-elements/s,3,0.078,0.0,0,0,2,measured
-cpu-openmp,md,h2,sto-3g,nuclear,fp64,0.020875,191616.766467,matrix-elements/s,3,0.275,0.0,0,0,2,measured
-cpu-openmp,md,h2,sto-3g,eri,fp64,0.240084,66643.341497,integrals/s,3,0.919,0.0,0,6,2,measured
-cpu-openmp,rys,h2,sto-3g,eri,fp64,0.183042,87411.632303,integrals/s,3,1.274,0.0,0,6,2,measured
-cpu-openmp,md,h2,sto-3g,eri,fp32,0.114542,139686.752458,integrals/s,3,1.405,0.0,0,6,2,measured
-cpu-openmp,rys,h2,sto-3g,eri,fp32,0.133292,120037.211536,integrals/s,3,1.304,0.0,0,6,2,measured
-cpu-1thread,md,h2o,sto-3g,overlap,fp64,0.008167,5999755.112036,matrix-elements/s,3,1.000,0.0,0,0,7,measured
-cpu-1thread,md,h2o,sto-3g,kinetic,fp64,0.017458,2806736.1668,matrix-elements/s,3,1.000,0.0,0,0,7,measured
-cpu-1thread,md,h2o,sto-3g,nuclear,fp64,0.120667,406076.226309,matrix-elements/s,3,1.000,0.0,0,0,7,measured
-cpu-1thread,md,h2o,sto-3g,eri,fp64,4.444333,540238.546482,integrals/s,3,1.000,0.0,0,120,7,measured
-cpu-1thread,rys,h2o,sto-3g,eri,fp64,4.854541,494588.468817,integrals/s,3,1.000,0.0,0,120,7,measured
-cpu-1thread,md,h2o,sto-3g,eri,fp32,2.943542,815683.961703,integrals/s,3,1.000,0.0,0,120,7,measured
-cpu-1thread,rys,h2o,sto-3g,eri,fp32,3.8475,624041.585445,integrals/s,3,1.000,0.0,0,120,7,measured
-cpu-openmp,md,h2o,sto-3g,overlap,fp64,0.021958,2231532.926496,matrix-elements/s,3,0.372,0.0,0,0,7,measured
-cpu-openmp,md,h2o,sto-3g,kinetic,fp64,0.0285,1719298.245614,matrix-elements/s,3,0.613,0.0,0,0,7,measured
-cpu-openmp,md,h2o,sto-3g,nuclear,fp64,0.066292,739154.045737,matrix-elements/s,3,1.820,0.0,0,0,7,measured
-cpu-openmp,md,h2o,sto-3g,eri,fp64,1.070583,2242703.274758,integrals/s,3,4.151,0.0,0,120,7,measured
-cpu-openmp,rys,h2o,sto-3g,eri,fp64,1.54075,1558331.981178,integrals/s,3,3.151,0.0,0,120,7,measured
-cpu-openmp,md,h2o,sto-3g,eri,fp32,1.025167,2342057.440398,integrals/s,3,2.871,0.0,0,120,7,measured
-cpu-openmp,rys,h2o,sto-3g,eri,fp32,1.378875,1741274.589792,integrals/s,3,2.790,0.0,0,120,7,measured
-cpu-1thread,md,h2o,6-31g,overlap,fp64,0.012792,13211382.113821,matrix-elements/s,3,1.000,0.0,0,0,13,measured
-cpu-1thread,md,h2o,6-31g,kinetic,fp64,0.026666,6337658.441461,matrix-elements/s,3,1.000,0.0,0,0,13,measured
-cpu-1thread,md,h2o,6-31g,nuclear,fp64,0.137708,1227234.438086,matrix-elements/s,3,1.000,0.0,0,0,13,measured
-cpu-1thread,md,h2o,6-31g,eri,fp64,13.983958,2042411.740653,integrals/s,3,1.000,0.0,0,1035,13,measured
-cpu-1thread,rys,h2o,6-31g,eri,fp64,16.592792,1721289.581645,integrals/s,3,1.000,0.0,0,1035,13,measured
-cpu-1thread,md,h2o,6-31g,eri,fp32,10.425875,2739434.340043,integrals/s,3,1.000,0.0,0,1035,13,measured
-cpu-1thread,rys,h2o,6-31g,eri,fp32,13.1365,2174171.202375,integrals/s,3,1.000,0.0,0,1035,13,measured
-cpu-openmp,md,h2o,6-31g,overlap,fp64,0.033834,4994975.468464,matrix-elements/s,3,0.378,0.0,0,0,13,measured
-cpu-openmp,md,h2o,6-31g,kinetic,fp64,0.025583,6605949.263183,matrix-elements/s,3,1.042,0.0,0,0,13,measured
-cpu-openmp,md,h2o,6-31g,nuclear,fp64,0.068792,2456681.00942,matrix-elements/s,3,2.002,0.0,0,0,13,measured
-cpu-openmp,md,h2o,6-31g,eri,fp64,2.94475,9698955.768741,integrals/s,3,4.749,0.0,0,1035,13,measured
-cpu-openmp,rys,h2o,6-31g,eri,fp64,3.266375,8743943.97459,integrals/s,3,5.080,0.0,0,1035,13,measured
-cpu-openmp,md,h2o,6-31g,eri,fp32,2.204167,12957729.609417,integrals/s,3,4.730,0.0,0,1035,13,measured
-cpu-openmp,rys,h2o,6-31g,eri,fp32,3.029291,9428278.762258,integrals/s,3,4.336,0.0,0,1035,13,measured
-cpu-1thread,md,h2o,6-31g*,overlap,fp64,0.019792,18239692.805174,matrix-elements/s,3,1.000,0.0,0,0,19,measured
-cpu-1thread,md,h2o,6-31g*,kinetic,fp64,0.040459,8922613.015645,matrix-elements/s,3,1.000,0.0,0,0,19,measured
-cpu-1thread,md,h2o,6-31g*,nuclear,fp64,0.248125,1454911.838791,matrix-elements/s,3,1.000,0.0,0,0,19,measured
-cpu-1thread,md,h2o,6-31g*,eri,fp64,20.828333,6256909.758453,integrals/s,3,1.000,0.0,0,1540,19,measured
-cpu-1thread,rys,h2o,6-31g*,eri,fp64,28.840792,4518634.578412,integrals/s,3,1.000,0.0,0,1540,19,measured
-cpu-1thread,md,h2o,6-31g*,eri,fp32,16.704833,7801394.961566,integrals/s,3,1.000,0.0,0,1540,19,measured
-cpu-1thread,rys,h2o,6-31g*,eri,fp32,25.143375,5183114.836413,integrals/s,3,1.000,0.0,0,1540,19,measured
-cpu-openmp,md,h2o,6-31g*,overlap,fp64,0.030792,11723824.369966,matrix-elements/s,3,0.643,0.0,0,0,19,measured
-cpu-openmp,md,h2o,6-31g*,kinetic,fp64,0.038208,9448283.082077,matrix-elements/s,3,1.059,0.0,0,0,19,measured
-cpu-openmp,md,h2o,6-31g*,nuclear,fp64,0.079417,4545626.251306,matrix-elements/s,3,3.124,0.0,0,0,19,measured
-cpu-openmp,md,h2o,6-31g*,eri,fp64,4.156834,31351023.399058,integrals/s,3,5.011,0.0,0,1540,19,measured
-cpu-openmp,rys,h2o,6-31g*,eri,fp64,5.742208,22695276.799447,integrals/s,3,5.023,0.0,0,1540,19,measured
-cpu-openmp,md,h2o,6-31g*,eri,fp32,3.489542,37346161.75991,integrals/s,3,4.787,0.0,0,1540,19,measured
-cpu-openmp,rys,h2o,6-31g*,eri,fp32,5.202833,25048084.380183,integrals/s,3,4.833,0.0,0,1540,19,measured
-cpu-1thread,md,ch4,6-31g,overlap,fp64,0.020125,14360248.447205,matrix-elements/s,3,1.000,0.0,0,0,17,measured
-cpu-1thread,md,ch4,6-31g,kinetic,fp64,0.039834,7255108.70111,matrix-elements/s,3,1.000,0.0,0,0,17,measured
-cpu-1thread,md,ch4,6-31g,nuclear,fp64,0.327875,881433.473122,matrix-elements/s,3,1.000,0.0,0,0,17,measured
-cpu-1thread,md,ch4,6-31g,eri,fp64,40.071125,2084318.820597,integrals/s,3,1.000,0.0,0,4186,17,measured
-cpu-1thread,rys,ch4,6-31g,eri,fp64,47.029292,1775935.729587,integrals/s,3,1.000,0.0,0,4186,17,measured
-cpu-1thread,md,ch4,6-31g,eri,fp32,28.841,2895912.069623,integrals/s,3,1.000,0.0,0,4186,17,measured
-cpu-1thread,rys,ch4,6-31g,eri,fp32,35.937292,2324076.060044,integrals/s,3,1.000,0.0,0,4186,17,measured
-cpu-openmp,md,ch4,6-31g,overlap,fp64,0.031792,9090337.191746,matrix-elements/s,3,0.633,0.0,0,0,17,measured
-cpu-openmp,md,ch4,6-31g,kinetic,fp64,0.031125,9285140.562249,matrix-elements/s,3,1.280,0.0,0,0,17,measured
-cpu-openmp,md,ch4,6-31g,nuclear,fp64,0.102541,2818384.841185,matrix-elements/s,3,3.198,0.0,0,0,17,measured
-cpu-openmp,md,ch4,6-31g,eri,fp64,7.903708,10567318.52948,integrals/s,3,5.070,0.0,0,4186,17,measured
-cpu-openmp,rys,ch4,6-31g,eri,fp64,8.833625,9454895.357229,integrals/s,3,5.324,0.0,0,4186,17,measured
-cpu-openmp,md,ch4,6-31g,eri,fp32,6.257125,13348143.116847,integrals/s,3,4.609,0.0,0,4186,17,measured
-cpu-openmp,rys,ch4,6-31g,eri,fp32,7.358542,11350210.408529,integrals/s,3,4.884,0.0,0,4186,17,measured
-cpu-1thread,md,benzene,sto-3g,overlap,fp64,0.139792,9270916.79066,matrix-elements/s,3,1.000,0.0,0,0,36,measured
-cpu-1thread,md,benzene,sto-3g,kinetic,fp64,0.296833,4366091.371242,matrix-elements/s,3,1.000,0.0,0,0,36,measured
-cpu-1thread,md,benzene,sto-3g,nuclear,fp64,7.185041,180374.753603,matrix-elements/s,3,1.000,0.0,0,0,36,measured
-cpu-1thread,md,benzene,sto-3g,eri,fp64,1309.740417,1282403.732983,integrals/s,3,1.000,0.060266,2721,45150,36,measured
-cpu-1thread,rys,benzene,sto-3g,eri,fp64,1697.191875,989644.143801,integrals/s,3,1.000,0.060266,2721,45150,36,measured
-cpu-1thread,md,benzene,sto-3g,eri,fp32,1021.371917,1644470.512694,integrals/s,3,1.000,0.060266,2721,45150,36,measured
-cpu-1thread,rys,benzene,sto-3g,eri,fp32,1431.573958,1173265.265559,integrals/s,3,1.000,0.060266,2721,45150,36,measured
-cpu-openmp,md,benzene,sto-3g,overlap,fp64,0.060291,21495745.633677,matrix-elements/s,3,2.319,0.0,0,0,36,measured
-cpu-openmp,md,benzene,sto-3g,kinetic,fp64,0.093833,13811771.977876,matrix-elements/s,3,3.163,0.0,0,0,36,measured
-cpu-openmp,md,benzene,sto-3g,nuclear,fp64,1.513958,856034.315351,matrix-elements/s,3,4.746,0.0,0,0,36,measured
-cpu-openmp,md,benzene,sto-3g,eri,fp64,252.436875,6653607.956445,integrals/s,3,5.188,0.060266,2721,45150,36,measured
-cpu-openmp,rys,benzene,sto-3g,eri,fp64,312.614125,5372809.050135,integrals/s,3,5.429,0.060266,2721,45150,36,measured
-cpu-openmp,md,benzene,sto-3g,eri,fp32,208.933625,8038993.244864,integrals/s,3,4.888,0.060266,2721,45150,36,measured
-cpu-openmp,rys,benzene,sto-3g,eri,fp32,265.598584,6323889.136397,integrals/s,3,5.390,0.060266,2721,45150,36,measured
-cpu-1thread,md,benzene,6-31g,overlap,fp64,0.308042,14140928.83438,matrix-elements/s,3,1.000,0.0,0,0,66,measured
-cpu-1thread,md,benzene,6-31g,kinetic,fp64,0.636583,6842784.051726,matrix-elements/s,3,1.000,0.0,0,0,66,measured
-cpu-1thread,md,benzene,6-31g,nuclear,fp64,12.231042,356143.000735,matrix-elements/s,3,1.000,0.0,0,0,66,measured
-cpu-1thread,md,benzene,6-31g,eri,fp64,4879.965458,3888293.096193,integrals/s,3,1.000,0.081704,33348,408156,66,measured
-cpu-1thread,rys,benzene,6-31g,eri,fp64,6140.835625,3089927.358217,integrals/s,3,1.000,0.081704,33348,408156,66,measured
-cpu-1thread,md,benzene,6-31g,eri,fp32,3646.789375,5203134.606588,integrals/s,3,1.000,0.081704,33348,408156,66,measured
-cpu-1thread,rys,benzene,6-31g,eri,fp32,5061.303166,3748982.303108,integrals/s,3,1.000,0.081704,33348,408156,66,measured
-cpu-openmp,md,benzene,6-31g,overlap,fp64,0.162084,26874953.727697,matrix-elements/s,3,1.901,0.0,0,0,66,measured
-cpu-openmp,md,benzene,6-31g,kinetic,fp64,0.160459,27147121.694639,matrix-elements/s,3,3.967,0.0,0,0,66,measured
-cpu-openmp,md,benzene,6-31g,nuclear,fp64,2.342375,1859650.995251,matrix-elements/s,3,5.222,0.0,0,0,66,measured
-cpu-openmp,md,benzene,6-31g,eri,fp64,1044.136833,18172652.664193,integrals/s,3,4.674,0.081704,33348,408156,66,measured
-cpu-openmp,rys,benzene,6-31g,eri,fp64,1242.347667,15273289.839888,integrals/s,3,4.943,0.081704,33348,408156,66,measured
-cpu-openmp,md,benzene,6-31g,eri,fp32,804.664125,23580939.438551,integrals/s,3,4.532,0.081704,33348,408156,66,measured
-cpu-openmp,rys,benzene,6-31g,eri,fp32,1050.725791,18058694.440099,integrals/s,3,4.817,0.081704,33348,408156,66,measured
-cpu-1thread,md,benzene,6-31g*,overlap,fp64,0.485917,21411064.029454,matrix-elements/s,3,1.000,0.0,0,0,102,measured
-cpu-1thread,md,benzene,6-31g*,kinetic,fp64,1.058042,9833258.037016,matrix-elements/s,3,1.000,0.0,0,0,102,measured
-cpu-1thread,md,benzene,6-31g*,nuclear,fp64,24.772,419990.311642,matrix-elements/s,3,1.000,0.0,0,0,102,measured
-cpu-1thread,md,benzene,6-31g*,eri,fp64,9376.082042,11544610.58629,integrals/s,3,1.000,0.066796,46228,692076,102,measured
-cpu-1thread,rys,benzene,6-31g*,eri,fp64,14242.46225,7600035.309906,integrals/s,3,1.000,0.066796,46228,692076,102,measured
-cpu-1thread,md,benzene,6-31g*,eri,fp32,7752.14425,13963003.332917,integrals/s,3,1.000,0.066796,46228,692076,102,measured
-cpu-1thread,rys,benzene,6-31g*,eri,fp32,13328.064833,8121450.289767,integrals/s,3,1.000,0.066796,46228,692076,102,measured
-cpu-openmp,md,benzene,6-31g*,overlap,fp64,0.70525,14752215.526409,matrix-elements/s,3,0.689,0.0,0,0,102,measured
-cpu-openmp,md,benzene,6-31g*,kinetic,fp64,0.319958,32516767.825777,matrix-elements/s,3,3.307,0.0,0,0,102,measured
-cpu-openmp,md,benzene,6-31g*,nuclear,fp64,5.383583,1932541.952079,matrix-elements/s,3,4.601,0.0,0,0,102,measured
-cpu-openmp,md,benzene,6-31g*,eri,fp64,1919.062167,56404225.90854,integrals/s,3,4.886,0.066796,46228,692076,102,measured
-cpu-openmp,rys,benzene,6-31g*,eri,fp64,2863.52825,37800645.410081,integrals/s,3,4.974,0.066796,46228,692076,102,measured
-cpu-openmp,md,benzene,6-31g*,eri,fp32,1825.47825,59295812.480921,integrals/s,3,4.247,0.066796,46228,692076,102,measured
-cpu-openmp,rys,benzene,6-31g*,eri,fp32,2717.545208,39831247.583794,integrals/s,3,4.904,0.066796,46228,692076,102,measured
-cuda-fp64,md,benzene,6-31g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,66,not measured
-cuda-fp64,rys,benzene,6-31g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,66,not measured
-cuda-fp32,md,benzene,6-31g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,66,not measured
-cuda-fp32,rys,benzene,6-31g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,66,not measured
-cuda-fp64,md,benzene,6-31g*,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,102,not measured
-cuda-fp64,rys,benzene,6-31g*,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,102,not measured
-cuda-fp32,md,benzene,6-31g*,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,102,not measured
-cuda-fp32,rys,benzene,6-31g*,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,102,not measured
-cuda-fp64,md,benzene,sto-3g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,36,not measured
-cuda-fp64,rys,benzene,sto-3g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,36,not measured
-cuda-fp32,md,benzene,sto-3g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,36,not measured
-cuda-fp32,rys,benzene,sto-3g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,36,not measured
-cuda-fp64,md,ch4,6-31g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,17,not measured
-cuda-fp64,rys,ch4,6-31g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,17,not measured
-cuda-fp32,md,ch4,6-31g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,17,not measured
-cuda-fp32,rys,ch4,6-31g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,17,not measured
-cuda-fp64,md,h2,sto-3g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,2,not measured
-cuda-fp64,rys,h2,sto-3g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,2,not measured
-cuda-fp32,md,h2,sto-3g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,2,not measured
-cuda-fp32,rys,h2,sto-3g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,2,not measured
-cuda-fp64,md,h2o,6-31g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,13,not measured
-cuda-fp64,rys,h2o,6-31g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,13,not measured
-cuda-fp32,md,h2o,6-31g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,13,not measured
-cuda-fp32,rys,h2o,6-31g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,13,not measured
-cuda-fp64,md,h2o,6-31g*,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,19,not measured
-cuda-fp64,rys,h2o,6-31g*,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,19,not measured
-cuda-fp32,md,h2o,6-31g*,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,19,not measured
-cuda-fp32,rys,h2o,6-31g*,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,19,not measured
-cuda-fp64,md,h2o,sto-3g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,7,not measured
-cuda-fp64,rys,h2o,sto-3g,eri,fp64,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,7,not measured
-cuda-fp32,md,h2o,sto-3g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,7,not measured
-cuda-fp32,rys,h2o,sto-3g,eri,fp32,not measured (no GPU on build machine),not measured (no GPU on build machine),integrals/s,0,not measured (no GPU on build machine),,,,7,not measured
+backend,algorithm,molecule,basis,operation,precision,median_ms,kernel_ms,rate,rate_unit,repeats,speedup_vs_cpu1,screened_fraction,quartets_screened,quartets_total,nbf,status
+cpu-1thread,md,h2,sto-3g,overlap,fp64,0.002748,,1455604.075691,matrix-elements/s,3,1.000,0.0,0,0,2,measured
+cpu-1thread,md,h2,sto-3g,kinetic,fp64,0.004662,,858000.858001,matrix-elements/s,3,1.000,0.0,0,0,2,measured
+cpu-1thread,md,h2,sto-3g,nuclear,fp64,0.00999,,400400.4004,matrix-elements/s,3,1.000,0.0,0,0,2,measured
+cpu-1thread,md,h2,sto-3g,eri,fp64,0.30408,,52617.732176,integrals/s,3,1.000,0.0,0,6,2,measured
+cpu-1thread,rys,h2,sto-3g,eri,fp64,0.337904,,47350.726834,integrals/s,3,1.000,0.0,0,6,2,measured
+cpu-1thread,md,h2,sto-3g,eri,fp32,0.282053,,56726.927209,integrals/s,3,1.000,0.0,0,6,2,measured
+cpu-1thread,rys,h2,sto-3g,eri,fp32,0.329413,,48571.246429,integrals/s,3,1.000,0.0,0,6,2,measured
+cpu-openmp,md,h2,sto-3g,overlap,fp64,0.010397,,384726.363374,matrix-elements/s,3,0.264,0.0,0,0,2,measured
+cpu-openmp,md,h2,sto-3g,kinetic,fp64,0.017364,,230361.667818,matrix-elements/s,3,0.268,0.0,0,0,2,measured
+cpu-openmp,md,h2,sto-3g,nuclear,fp64,0.03866,,103466.114847,matrix-elements/s,3,0.258,0.0,0,0,2,measured
+cpu-openmp,md,h2,sto-3g,eri,fp64,0.294655,,54300.792452,integrals/s,3,1.032,0.0,0,6,2,measured
+cpu-openmp,rys,h2,sto-3g,eri,fp64,0.274033,,58387.128558,integrals/s,3,1.233,0.0,0,6,2,measured
+cpu-openmp,md,h2,sto-3g,eri,fp32,0.20775,,77015.643803,integrals/s,3,1.358,0.0,0,6,2,measured
+cpu-openmp,rys,h2,sto-3g,eri,fp32,0.21673,,73824.574355,integrals/s,3,1.520,0.0,0,6,2,measured
+cpu-1thread,md,h2o,sto-3g,overlap,fp64,0.014643,,3346308.816499,matrix-elements/s,3,1.000,0.0,0,0,7,measured
+cpu-1thread,md,h2o,sto-3g,kinetic,fp64,0.035757,,1370361.048186,matrix-elements/s,3,1.000,0.0,0,0,7,measured
+cpu-1thread,md,h2o,sto-3g,nuclear,fp64,0.173512,,282401.217207,matrix-elements/s,3,1.000,0.0,0,0,7,measured
+cpu-1thread,md,h2o,sto-3g,eri,fp64,6.765864,,354869.681093,integrals/s,3,1.000,0.0,0,120,7,measured
+cpu-1thread,rys,h2o,sto-3g,eri,fp64,8.43539,,284634.142583,integrals/s,3,1.000,0.0,0,120,7,measured
+cpu-1thread,md,h2o,sto-3g,eri,fp32,6.734118,,356542.608846,integrals/s,3,1.000,0.0,0,120,7,measured
+cpu-1thread,rys,h2o,sto-3g,eri,fp32,8.314809,,288761.894591,integrals/s,3,1.000,0.0,0,120,7,measured
+cpu-openmp,md,h2o,sto-3g,overlap,fp64,0.022568,,2171215.880893,matrix-elements/s,3,0.649,0.0,0,0,7,measured
+cpu-openmp,md,h2o,sto-3g,kinetic,fp64,0.051323,,954737.641993,matrix-elements/s,3,0.697,0.0,0,0,7,measured
+cpu-openmp,md,h2o,sto-3g,nuclear,fp64,0.071997,,680583.913219,matrix-elements/s,3,2.410,0.0,0,0,7,measured
+cpu-openmp,md,h2o,sto-3g,eri,fp64,1.924107,,1247851.600769,integrals/s,3,3.516,0.0,0,120,7,measured
+cpu-openmp,rys,h2o,sto-3g,eri,fp64,2.59716,,924471.345624,integrals/s,3,3.248,0.0,0,120,7,measured
+cpu-openmp,md,h2o,sto-3g,eri,fp32,1.968465,,1219732.126301,integrals/s,3,3.421,0.0,0,120,7,measured
+cpu-openmp,rys,h2o,sto-3g,eri,fp32,2.672849,,898292.421308,integrals/s,3,3.111,0.0,0,120,7,measured
+cpu-1thread,md,h2o,6-31g,overlap,fp64,0.026642,,6343367.615044,matrix-elements/s,3,1.000,0.0,0,0,13,measured
+cpu-1thread,md,h2o,6-31g,kinetic,fp64,0.06207,,2722732.398904,matrix-elements/s,3,1.000,0.0,0,0,13,measured
+cpu-1thread,md,h2o,6-31g,nuclear,fp64,0.236375,,714965.626653,matrix-elements/s,3,1.000,0.0,0,0,13,measured
+cpu-1thread,md,h2o,6-31g,eri,fp64,23.801049,,1199989.12653,integrals/s,3,1.000,0.0,0,1035,13,measured
+cpu-1thread,rys,h2o,6-31g,eri,fp64,28.795833,,991844.896447,integrals/s,3,1.000,0.0,0,1035,13,measured
+cpu-1thread,md,h2o,6-31g,eri,fp32,23.662193,,1207030.979757,integrals/s,3,1.000,0.0,0,1035,13,measured
+cpu-1thread,rys,h2o,6-31g,eri,fp32,28.022326,,1019223.029523,integrals/s,3,1.000,0.0,0,1035,13,measured
+cpu-openmp,md,h2o,6-31g,overlap,fp64,0.025435,,6644387.654806,matrix-elements/s,3,1.047,0.0,0,0,13,measured
+cpu-openmp,md,h2o,6-31g,kinetic,fp64,0.030352,,5568002.108593,matrix-elements/s,3,2.045,0.0,0,0,13,measured
+cpu-openmp,md,h2o,6-31g,nuclear,fp64,0.099878,,1692064.318469,matrix-elements/s,3,2.367,0.0,0,0,13,measured
+cpu-openmp,md,h2o,6-31g,eri,fp64,3.736173,,7644453.294855,integrals/s,3,6.370,0.0,0,1035,13,measured
+cpu-openmp,rys,h2o,6-31g,eri,fp64,5.10154,,5598505.549305,integrals/s,3,5.645,0.0,0,1035,13,measured
+cpu-openmp,md,h2o,6-31g,eri,fp32,3.766833,,7582231.545704,integrals/s,3,6.282,0.0,0,1035,13,measured
+cpu-openmp,rys,h2o,6-31g,eri,fp32,4.570643,,6248792.565948,integrals/s,3,6.131,0.0,0,1035,13,measured
+cpu-1thread,md,h2o,6-31g*,overlap,fp64,0.038516,,9372728.216845,matrix-elements/s,3,1.000,0.0,0,0,19,measured
+cpu-1thread,md,h2o,6-31g*,kinetic,fp64,0.092326,,3910057.838529,matrix-elements/s,3,1.000,0.0,0,0,19,measured
+cpu-1thread,md,h2o,6-31g*,nuclear,fp64,0.425846,,847724.294698,matrix-elements/s,3,1.000,0.0,0,0,19,measured
+cpu-1thread,md,h2o,6-31g*,eri,fp64,40.127131,,3247702.907043,integrals/s,3,1.000,0.0,0,1540,19,measured
+cpu-1thread,rys,h2o,6-31g*,eri,fp64,51.205873,,2545040.097256,integrals/s,3,1.000,0.0,0,1540,19,measured
+cpu-1thread,md,h2o,6-31g*,eri,fp32,40.33037,,3231336.583324,integrals/s,3,1.000,0.0,0,1540,19,measured
+cpu-1thread,rys,h2o,6-31g*,eri,fp32,50.859318,,2562381.98082,integrals/s,3,1.000,0.0,0,1540,19,measured
+cpu-openmp,md,h2o,6-31g*,overlap,fp64,0.028755,,12554338.375935,matrix-elements/s,3,1.339,0.0,0,0,19,measured
+cpu-openmp,md,h2o,6-31g*,kinetic,fp64,0.048351,,7466236.47908,matrix-elements/s,3,1.909,0.0,0,0,19,measured
+cpu-openmp,md,h2o,6-31g*,nuclear,fp64,0.065412,,5518865.040054,matrix-elements/s,3,6.510,0.0,0,0,19,measured
+cpu-openmp,md,h2o,6-31g*,eri,fp64,4.939412,,26383909.663741,integrals/s,3,8.124,0.0,0,1540,19,measured
+cpu-openmp,rys,h2o,6-31g*,eri,fp64,6.889855,,18914911.852281,integrals/s,3,7.432,0.0,0,1540,19,measured
+cpu-openmp,md,h2o,6-31g*,eri,fp32,4.986606,,26134208.31724,integrals/s,3,8.088,0.0,0,1540,19,measured
+cpu-openmp,rys,h2o,6-31g*,eri,fp32,6.769885,,19250105.430151,integrals/s,3,7.513,0.0,0,1540,19,measured
+cpu-1thread,md,ch4,6-31g,overlap,fp64,0.040537,,7129289.291265,matrix-elements/s,3,1.000,0.0,0,0,17,measured
+cpu-1thread,md,ch4,6-31g,kinetic,fp64,0.093922,,3077021.358148,matrix-elements/s,3,1.000,0.0,0,0,17,measured
+cpu-1thread,md,ch4,6-31g,nuclear,fp64,0.581409,,497068.328836,matrix-elements/s,3,1.000,0.0,0,0,17,measured
+cpu-1thread,md,ch4,6-31g,eri,fp64,66.238668,,1260910.017092,integrals/s,3,1.000,0.0,0,4186,17,measured
+cpu-1thread,rys,ch4,6-31g,eri,fp64,82.385629,,1013781.177783,integrals/s,3,1.000,0.0,0,4186,17,measured
+cpu-1thread,md,ch4,6-31g,eri,fp32,67.339286,,1240301.241091,integrals/s,3,1.000,0.0,0,4186,17,measured
+cpu-1thread,rys,ch4,6-31g,eri,fp32,79.996303,,1044060.748657,integrals/s,3,1.000,0.0,0,4186,17,measured
+cpu-openmp,md,ch4,6-31g,overlap,fp64,0.023369,,12366810.732167,matrix-elements/s,3,1.735,0.0,0,0,17,measured
+cpu-openmp,md,ch4,6-31g,kinetic,fp64,0.027134,,10650843.959608,matrix-elements/s,3,3.461,0.0,0,0,17,measured
+cpu-openmp,md,ch4,6-31g,nuclear,fp64,0.089215,,3239365.577537,matrix-elements/s,3,6.517,0.0,0,0,17,measured
+cpu-openmp,md,ch4,6-31g,eri,fp64,8.655165,,9649844.91919,integrals/s,3,7.653,0.0,0,4186,17,measured
+cpu-openmp,rys,ch4,6-31g,eri,fp64,10.856879,,7692910.642184,integrals/s,3,7.588,0.0,0,4186,17,measured
+cpu-openmp,md,ch4,6-31g,eri,fp32,8.606045,,9704922.528293,integrals/s,3,7.825,0.0,0,4186,17,measured
+cpu-openmp,rys,ch4,6-31g,eri,fp32,11.12383,,7508295.254422,integrals/s,3,7.191,0.0,0,4186,17,measured
+cpu-1thread,md,benzene,sto-3g,overlap,fp64,0.281249,,4608016.384058,matrix-elements/s,3,1.000,0.0,0,0,36,measured
+cpu-1thread,md,benzene,sto-3g,kinetic,fp64,0.716061,,1809901.670388,matrix-elements/s,3,1.000,0.0,0,0,36,measured
+cpu-1thread,md,benzene,sto-3g,nuclear,fp64,11.754426,,110256.340888,matrix-elements/s,3,1.000,0.0,0,0,36,measured
+cpu-1thread,md,benzene,sto-3g,eri,fp64,2088.103737,,804373.829824,integrals/s,3,1.000,0.060266,2721,45150,36,measured
+cpu-1thread,rys,benzene,sto-3g,eri,fp64,2569.074799,,653782.443646,integrals/s,3,1.000,0.060266,2721,45150,36,measured
+cpu-1thread,md,benzene,sto-3g,eri,fp32,2049.976762,,819334.165701,integrals/s,3,1.000,0.060266,2721,45150,36,measured
+cpu-1thread,rys,benzene,sto-3g,eri,fp32,2514.531744,,667963.728837,integrals/s,3,1.000,0.060266,2721,45150,36,measured
+cpu-openmp,md,benzene,sto-3g,overlap,fp64,0.114928,,11276625.365446,matrix-elements/s,3,2.447,0.0,0,0,36,measured
+cpu-openmp,md,benzene,sto-3g,kinetic,fp64,0.169287,,7655638.058445,matrix-elements/s,3,4.230,0.0,0,0,36,measured
+cpu-openmp,md,benzene,sto-3g,nuclear,fp64,1.361366,,951984.991545,matrix-elements/s,3,8.634,0.0,0,0,36,measured
+cpu-openmp,md,benzene,sto-3g,eri,fp64,313.109001,,5364317.201472,integrals/s,3,6.669,0.060266,2721,45150,36,measured
+cpu-openmp,rys,benzene,sto-3g,eri,fp64,389.883213,,4307997.7388,integrals/s,3,6.589,0.060266,2721,45150,36,measured
+cpu-openmp,md,benzene,sto-3g,eri,fp32,291.274846,,5766429.964914,integrals/s,3,7.038,0.060266,2721,45150,36,measured
+cpu-openmp,rys,benzene,sto-3g,eri,fp32,360.012665,,4665435.867374,integrals/s,3,6.985,0.060266,2721,45150,36,measured
+cpu-1thread,md,benzene,6-31g,overlap,fp64,0.510361,,8535134.9339,matrix-elements/s,3,1.000,0.0,0,0,66,measured
+cpu-1thread,md,benzene,6-31g,kinetic,fp64,1.234262,,3529234.473718,matrix-elements/s,3,1.000,0.0,0,0,66,measured
+cpu-1thread,md,benzene,6-31g,nuclear,fp64,16.821824,,258949.326779,matrix-elements/s,3,1.000,0.0,0,0,66,measured
+cpu-1thread,md,benzene,6-31g,eri,fp64,7528.550068,,2520370.566525,integrals/s,3,1.000,0.081704,33348,408156,66,measured
+cpu-1thread,rys,benzene,6-31g,eri,fp64,9775.088888,,1941131.811425,integrals/s,3,1.000,0.081704,33348,408156,66,measured
+cpu-1thread,md,benzene,6-31g,eri,fp32,7841.413021,,2419810.810779,integrals/s,3,1.000,0.081704,33348,408156,66,measured
+cpu-1thread,rys,benzene,6-31g,eri,fp32,9384.128049,,2022003.099374,integrals/s,3,1.000,0.081704,33348,408156,66,measured
+cpu-openmp,md,benzene,6-31g,overlap,fp64,0.162615,,26787196.753067,matrix-elements/s,3,3.138,0.0,0,0,66,measured
+cpu-openmp,md,benzene,6-31g,kinetic,fp64,0.252415,,17257294.534794,matrix-elements/s,3,4.890,0.0,0,0,66,measured
+cpu-openmp,md,benzene,6-31g,nuclear,fp64,2.606365,,1671293.161165,matrix-elements/s,3,6.454,0.0,0,0,66,measured
+cpu-openmp,md,benzene,6-31g,eri,fp64,1185.774444,,16001977.522801,integrals/s,3,6.349,0.081704,33348,408156,66,measured
+cpu-openmp,rys,benzene,6-31g,eri,fp64,1357.278402,,13979988.167527,integrals/s,3,7.202,0.081704,33348,408156,66,measured
+cpu-openmp,md,benzene,6-31g,eri,fp32,1212.348786,,15651218.707947,integrals/s,3,6.468,0.081704,33348,408156,66,measured
+cpu-openmp,rys,benzene,6-31g,eri,fp32,1429.513688,,13273560.203923,integrals/s,3,6.565,0.081704,33348,408156,66,measured
+cpu-1thread,md,benzene,6-31g*,overlap,fp64,0.966045,,10769684.64202,matrix-elements/s,3,1.000,0.0,0,0,102,measured
+cpu-1thread,md,benzene,6-31g*,kinetic,fp64,2.585219,,4024417.27374,matrix-elements/s,3,1.000,0.0,0,0,102,measured
+cpu-1thread,md,benzene,6-31g*,nuclear,fp64,45.388243,,229222.356107,matrix-elements/s,3,1.000,0.0,0,0,102,measured
+cpu-1thread,md,benzene,6-31g*,eri,fp64,17888.712533,,6050922.65865,integrals/s,3,1.000,0.066796,46228,692076,102,measured
+cpu-1thread,rys,benzene,6-31g*,eri,fp64,23406.987727,,4624397.520196,integrals/s,3,1.000,0.066796,46228,692076,102,measured
+cpu-1thread,md,benzene,6-31g*,eri,fp32,17526.418504,,6176003.156338,integrals/s,3,1.000,0.066796,46228,692076,102,measured
+cpu-1thread,rys,benzene,6-31g*,eri,fp32,21562.219263,,5020040.59414,integrals/s,3,1.000,0.066796,46228,692076,102,measured
+cpu-openmp,md,benzene,6-31g*,overlap,fp64,0.266155,,39090003.94507,matrix-elements/s,3,3.630,0.0,0,0,102,measured
+cpu-openmp,md,benzene,6-31g*,kinetic,fp64,0.388165,,26803034.791906,matrix-elements/s,3,6.660,0.0,0,0,102,measured
+cpu-openmp,md,benzene,6-31g*,nuclear,fp64,4.500808,,2311584.942082,matrix-elements/s,3,10.084,0.0,0,0,102,measured
+cpu-openmp,md,benzene,6-31g*,eri,fp64,2331.644439,,46423551.631407,integrals/s,3,7.672,0.066796,46228,692076,102,measured
+cpu-openmp,rys,benzene,6-31g*,eri,fp64,3026.608512,,35763864.262865,integrals/s,3,7.734,0.066796,46228,692076,102,measured
+cpu-openmp,md,benzene,6-31g*,eri,fp32,2332.045139,,46415574.977428,integrals/s,3,7.515,0.066796,46228,692076,102,measured
+cpu-openmp,rys,benzene,6-31g*,eri,fp32,2946.638388,,36734475.611535,integrals/s,3,7.318,0.066796,46228,692076,102,measured
+cuda-fp64,md,benzene,6-31g,eri,fp64,1421.7714080004953,1309.3883056640625,13345841.598182842,integrals/s,3,5.295,0.08170405433216711,33348,408156,66,measured
+cuda-fp64,rys,benzene,6-31g,eri,fp64,1716.199513990432,1591.5743408203125,11056252.985342463,integrals/s,3,5.696,0.08170405433216711,33348,408156,66,measured
+cuda-fp32,md,benzene,6-31g,eri,fp32,985.9580920019653,869.1792602539062,19244972.128046777,integrals/s,3,7.953,0.08170405433216711,33348,408156,66,measured
+cuda-fp32,rys,benzene,6-31g,eri,fp32,1278.369505002047,1165.6224365234375,14842919.77065709,integrals/s,3,7.341,0.08170405433216711,33348,408156,66,measured
+cuda-fp64,md,benzene,6-31g*,eri,fp64,3048.013355000876,2551.943115234375,35512710.54059043,integrals/s,3,5.869,0.06679613221669296,46228,692076,102,measured
+cuda-fp64,rys,benzene,6-31g*,eri,fp64,3915.3750340046827,3428.58251953125,27645682.74045713,integrals/s,3,5.978,0.06679613221669296,46228,692076,102,measured
+cuda-fp32,md,benzene,6-31g*,eri,fp32,1934.7486670012586,1444.751708984375,55946913.33617525,integrals/s,3,9.059,0.06679613221669296,46228,692076,102,measured
+cuda-fp32,rys,benzene,6-31g*,eri,fp32,2936.1622700089356,2456.928955078125,36865542.85695885,integrals/s,3,7.344,0.06679613221669296,46228,692076,102,measured
+cuda-fp64,md,benzene,sto-3g,eri,fp64,444.9154790054308,429.03070068359375,3775135.007113335,integrals/s,3,4.693,0.06026578073089701,2721,45150,36,measured
+cuda-fp64,rys,benzene,sto-3g,eri,fp64,529.2388919915538,506.67523193359375,3173644.3134016786,integrals/s,3,4.854,0.06026578073089701,2721,45150,36,measured
+cuda-fp32,md,benzene,sto-3g,eri,fp32,323.92067900218535,311.2332763671875,5185269.446748314,integrals/s,3,6.329,0.06026578073089701,2721,45150,36,measured
+cuda-fp32,rys,benzene,sto-3g,eri,fp32,414.2512539983727,396.23126220703125,4054582.777452734,integrals/s,3,6.070,0.06026578073089701,2721,45150,36,measured
+cuda-fp64,md,ch4,6-31g,eri,fp64,111.86508400714956,96.1464614868164,746622.601156425,integrals/s,3,0.592,0.0,0,4186,17,measured
+cuda-fp64,rys,ch4,6-31g,eri,fp64,141.86250099737663,122.66451263427734,588746.140895574,integrals/s,3,0.581,0.0,0,4186,17,measured
+cuda-fp32,md,ch4,6-31g,eri,fp32,88.85809300409164,66.15769958496094,939936.8946186377,integrals/s,3,0.758,0.0,0,4186,17,measured
+cuda-fp32,rys,ch4,6-31g,eri,fp32,108.31525901448913,92.10415649414062,771091.725763473,integrals/s,3,0.739,0.0,0,4186,17,measured
+cuda-fp64,md,h2,sto-3g,eri,fp64,16.939204011578113,1.8161920309066772,944.5544187946401,integrals/s,3,0.018,0.0,0,6,2,measured
+cuda-fp64,rys,h2,sto-3g,eri,fp64,11.918945994693786,2.1026558876037598,1342.4005786353143,integrals/s,3,0.028,0.0,0,6,2,measured
+cuda-fp32,md,h2,sto-3g,eri,fp32,8.223892000387423,1.4785280227661133,1945.550841286127,integrals/s,3,0.034,0.0,0,6,2,measured
+cuda-fp32,rys,h2,sto-3g,eri,fp32,5.804069005534984,1.7913919687271118,2756.6867286970196,integrals/s,3,0.057,0.0,0,6,2,measured
+cuda-fp64,md,h2o,6-31g,eri,fp64,110.01958000997547,90.4150390625,259599.2458561501,integrals/s,3,0.216,0.0,0,1035,13,measured
+cuda-fp64,rys,h2o,6-31g,eri,fp64,134.37245599925518,117.72061157226562,212551.00078068316,integrals/s,3,0.214,0.0,0,1035,13,measured
+cuda-fp32,md,h2o,6-31g,eri,fp32,78.35809300013352,63.90204620361328,364493.3012847994,integrals/s,3,0.302,0.0,0,1035,13,measured
+cuda-fp32,rys,h2o,6-31g,eri,fp32,115.4010099999141,92.7666244506836,247493.50114025225,integrals/s,3,0.243,0.0,0,1035,13,measured
+cuda-fp64,md,h2o,6-31g*,eri,fp64,190.26037900766823,172.4668731689453,684961.3181667611,integrals/s,3,0.211,0.0,0,1540,19,measured
+cuda-fp64,rys,h2o,6-31g*,eri,fp64,259.7436890064273,236.75762939453125,501729.2258322212,integrals/s,3,0.197,0.0,0,1540,19,measured
+cuda-fp32,md,h2o,6-31g*,eri,fp32,129.6848940110067,113.01411437988281,1004905.0122132137,integrals/s,3,0.311,0.0,0,1540,19,measured
+cuda-fp32,rys,h2o,6-31g*,eri,fp32,200.5993210041197,185.0711669921875,649658.2308836608,integrals/s,3,0.254,0.0,0,1540,19,measured
+cuda-fp64,md,h2o,sto-3g,eri,fp64,46.40246801136527,36.51667022705078,51742.937453497674,integrals/s,3,0.146,0.0,0,120,7,measured
+cuda-fp64,rys,h2o,sto-3g,eri,fp64,53.870579999056645,47.55926513671875,44569.781874300315,integrals/s,3,0.157,0.0,0,120,7,measured
+cuda-fp32,md,h2o,sto-3g,eri,fp32,32.84907700435724,26.05776023864746,73091.85581322486,integrals/s,3,0.205,0.0,0,120,7,measured
+cuda-fp32,rys,h2o,sto-3g,eri,fp32,45.22464900219347,38.11091232299805,53090.51707363273,integrals/s,3,0.184,0.0,0,120,7,measured
+libcint-9threads,libcint,benzene,6-31g,eri,fp64,788.9912380051101,,24049362.12976944,integrals/s,3,,,,,66,measured
+libcint-9threads,libcint,benzene,6-31g*,eri,fp64,1415.056743004243,,76493904.95125568,integrals/s,3,,,,,102,measured
+libcint-9threads,libcint,benzene,sto-3g,eri,fp64,197.0428990025539,,8524113.320004648,integrals/s,3,,,,,36,measured
+libcint-9threads,libcint,ch4,6-31g,eri,fp64,4.69629600411281,,17784441.169563413,integrals/s,3,,,,,17,measured
+libcint-9threads,libcint,h2,sto-3g,eri,fp64,0.07737400301266462,,206787.80180703732,integrals/s,3,,,,,2,measured
+libcint-9threads,libcint,h2o,6-31g,eri,fp64,1.5999979950720444,,17850647.368288707,integrals/s,3,,,,,13,measured
+libcint-9threads,libcint,h2o,6-31g*,eri,fp64,2.3883070098236203,,54566267.84745918,integrals/s,3,,,,,19,measured
+libcint-9threads,libcint,h2o,sto-3g,eri,fp64,0.5003999976906925,,4798161.492966487,integrals/s,3,,,,,7,measured

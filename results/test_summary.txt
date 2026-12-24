@@ -1,10 +1,25 @@
-cuERI test summary (2026-11-04T02:13:29Z)
+NVIDIA A40, Intel Xeon Gold 6342 (9 threads), CUDA 12.8, 2026-12-24
 
-CTest:
+Internal ctest changing into directory: /root/CuERI/build
+Test project /root/CuERI/build
+    Start 1: test_api
+1/8 Test #1: test_api .........................   Passed    1.13 sec
+    Start 2: test_boys
+2/8 Test #2: test_boys ........................   Passed    0.00 sec
+    Start 3: test_one_electron
+3/8 Test #3: test_one_electron ................   Passed    1.49 sec
+    Start 4: test_eri
+4/8 Test #4: test_eri .........................   Passed    1.78 sec
+    Start 5: test_backend_parity
+5/8 Test #5: test_backend_parity ..............   Passed   26.40 sec
+    Start 6: test_screening
+6/8 Test #6: test_screening ...................   Passed    3.80 sec
+    Start 7: test_error_handling
+7/8 Test #7: test_error_handling ..............   Passed    1.79 sec
+    Start 8: test_batch_api
+8/8 Test #8: test_batch_api ...................   Passed    2.60 sec
 
 100% tests passed, 0 tests failed out of 8
 
-Total Test time (real) =   3.17 sec
-
-pytest:
-9 passed in 0.08s
+Total Test time (real) =  39.01 sec
+9 passed in 2.39s

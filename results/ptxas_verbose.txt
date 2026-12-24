@@ -1,5 +1,826 @@
-results/ptxas_verbose.txt
-=======================
-Tier C build: no CUDA toolkit and no NVIDIA GPU on the build machine; no kernel was compiled or run, so registers, spills and occupancy do not exist
-
-The CMake build adds -lineinfo -Xptxas -v and runs a ptxas capture target only when a CUDA toolkit is found. This build found no nvcc.
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 924.375 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 924.156 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 892.754 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 893.618 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 964.644 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 948.197 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 863.385 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 829.870 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 844.767 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 876.994 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 1111.507 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 816.543 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 763.265 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 753.003 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 780.259 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 724.649 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 1076.664 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 1015.454 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 1051.678 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 747.012 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 756.514 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 747.501 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 760.441 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 737.578 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 772.438 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 749.209 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 776.013 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 749.089 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 741.829 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 733.538 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 786.752 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 739.464 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 782.708 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 746.001 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 771.805 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 707.640 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 768.098 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 720.735 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 750.585 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 733.732 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 804.958 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 714.219 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 752.691 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 723.167 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 757.265 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 743.416 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 835.419 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 713.432 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 797.412 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 721.036 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 802.784 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 719.195 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi2ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 736.088 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi2ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 703.605 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 744.948 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 735.612 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 755.179 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 736.054 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 729.386 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 722.856 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 761.615 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 736.410 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 747.237 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 738.247 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 729.618 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 721.797 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 772.444 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 737.194 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 768.878 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 735.497 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 779.148 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 747.366 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 824.764 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 818.419 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 862.253 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 710.732 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 704.813 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 701.192 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 717.924 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 708.733 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 157 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 718.667 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 708.929 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 705.152 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 104 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 698.560 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 738.856 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 704.883 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 745.248 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 712.261 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 745.716 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 682.874 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 726.053 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 701.081 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 732.283 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 705.393 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 791.414 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 701.925 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 746.093 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 717.780 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 153 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 747.723 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 100 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 710.682 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 790.608 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 696.763 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 798.031 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 709.238 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 782.379 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 719.732 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi1ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 732.843 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi1ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 668.950 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 722.457 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 713.097 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 731.131 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 722.922 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 740.592 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 705.963 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 731.708 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 720.951 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 729.856 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 720.065 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 733.300 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 699.254 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 804.631 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 710.461 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 804.694 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 711.055 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 730.436 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi2ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 674.672 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 721.890 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 714.715 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 724.928 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 712.426 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 729.428 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 697.832 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 723.926 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 715.597 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 154 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 722.055 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 712.168 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 724.619 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 98 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 694.517 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 799.731 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 816.460 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 924.286 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 909.995 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 921.819 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi1ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 694.872 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 782.886 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi2ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 711.477 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 790.355 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi2ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 716.535 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 768.194 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi2ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 697.195 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 786.767 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi1ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 710.179 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 783.518 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi1ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 713.099 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 126 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 761.572 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi1ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 698.375 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 767.322 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi0ELi2EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 701.241 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18656 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 0 barriers, 18656 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 772.101 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi0ELi1EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9728 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 0 barriers, 9728 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 707.705 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIdLi0ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    18736 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 127 registers, used 0 barriers, 18736 bytes cumulative stack size, 496 bytes cmem[0], 416 bytes cmem[2]
+ptxas info    : Compile time = 697.748 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a16cuest_eri_kernelIfLi0ELi0ELi0ELi0EEEvNS_11DeviceBasisEPKNS_10QuartetDevEPKmiPdii
+    9808 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 0 barriers, 9808 bytes cumulative stack size, 496 bytes cmem[0], 408 bytes cmem[2]
+ptxas info    : Compile time = 652.832 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a25cuest_one_electron_kernelIdEEvNS_11DeviceBasisEiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a25cuest_one_electron_kernelIdEEvNS_11DeviceBasisEiPdii
+    18304 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 124 registers, used 0 barriers, 18304 bytes cumulative stack size, 480 bytes cmem[0], 400 bytes cmem[2]
+ptxas info    : Compile time = 322.654 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a25cuest_one_electron_kernelIfEEvNS_11DeviceBasisEiPdii' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a25cuest_one_electron_kernelIfEEvNS_11DeviceBasisEiPdii
+    9472 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 93 registers, used 0 barriers, 9472 bytes cumulative stack size, 480 bytes cmem[0], 392 bytes cmem[2]
+ptxas info    : Compile time = 303.490 ms
+ptxas info    : Compiling entry function '_ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a20cuest_schwarz_kernelENS_11DeviceBasisEPdi' for 'sm_86'
+ptxas info    : Function properties for _ZN5cuest49_GLOBAL__N__8ab91f6e_16_cuest_kernels_cu_b7f3cd4a20cuest_schwarz_kernelENS_11DeviceBasisEPdi
+    18496 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 18496 bytes cumulative stack size, 2048 bytes smem, 468 bytes cmem[0], 400 bytes cmem[2]
+ptxas info    : Compile time = 305.142 ms

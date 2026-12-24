@@ -56,11 +56,11 @@ jobs:
 
   cuda-compile-only:
     name: cuda-compile-only
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # NVIDIA has no CUDA 12.6 packages for 26.04
     steps:
       - uses: actions/checkout@v4
 
-      # v0.2.16 fetches cuda-keyring_1.0-1, which 404s on ubuntu-latest (24.04),
+      # v0.2.16 fetches cuda-keyring_1.0-1, which 404s on ubuntu 24.04,
       # and CUDA 12.4 has no ubuntu2404 packages; 12.6 is the first line there.
       - name: Install CUDA toolkit (no GPU)
         uses: Jimver/cuda-toolkit@v0.2.21
