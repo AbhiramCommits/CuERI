@@ -88,7 +88,7 @@ __global__ void cuest_eri_kernel(EriDevice<T> dev, EriClassRange c, double* pack
   const EriQuad quad = dev.quads[c.quad0 + task.quad];
   const EriPair bra = dev.pairs[quad.bra];
   const EriPair ket = dev.pairs[quad.ket];
-  const int step = cuest_task_step(ket.nprim);
+  const int step = cuest_task_step(ket.nprim, c.task_prims);
   const int b0 = task.part * step;
   const int b1 = b0 + step < bra.nprim ? b0 + step : bra.nprim;
 
@@ -223,16 +223,21 @@ unsigned int blocks_for(size_t work) {
 }
 
 template <typename T, bool RYS>
-void launch_classes(const EriDevice<T>& dev, const EriPlan& plan, double* packed) {
-  /* From the largest class down, so the per-thread stack is sized once. */
+void launch_classes(const EriDevice<T>& dev, const EriPlan& plan, double* packed,
+                    const cudaStream_t* streams, int nstreams) {
+  int next = 0;
+  /* The classes write to separate parts of packed, so they can overlap.  From the
+     largest down, so the per-thread stack is sized once. */
   for (int id = CUEST_NUM_ERI_CLASSES - 1; id >= 0; --id) {
     const EriClassRange& c = plan.classes[id];
     if (c.ntask == 0)
       continue;
+    const cudaStream_t stream = streams[next++ % nstreams];
     switch (id) {
-#define CUEST_LAUNCH(ID, LA, LB, LC, LD)                                                      \
-  case ID:                                                                                    \
-    cuest_eri_kernel<T, RYS, LA, LB, LC, LD><<<blocks_for(c.ntask), BLOCK>>>(dev, c, packed); \
+#define CUEST_LAUNCH(ID, LA, LB, LC, LD)                             \
+  case ID:                                                           \
+    cuest_eri_kernel<T, RYS, LA, LB, LC, LD>                         \
+        <<<blocks_for(c.ntask), BLOCK, 0, stream>>>(dev, c, packed); \
     break;
       CUEST_FOR_EACH_ERI_CLASS(CUEST_LAUNCH)
 #undef CUEST_LAUNCH
@@ -243,15 +248,18 @@ void launch_classes(const EriDevice<T>& dev, const EriPlan& plan, double* packed
 }  // namespace
 
 template <typename T>
-int cuest_cuda_launch_eri(const EriDevice<T>& dev, const EriPlan& plan, bool rys, double* packed) {
+int cuest_cuda_launch_eri(const EriDevice<T>& dev, const EriPlan& plan, bool rys, double* packed,
+                          const cudaStream_t* streams, int nstreams) {
   if (rys)
-    launch_classes<T, true>(dev, plan, packed);
+    launch_classes<T, true>(dev, plan, packed, streams, nstreams);
   else
-    launch_classes<T, false>(dev, plan, packed);
+    launch_classes<T, false>(dev, plan, packed, streams, nstreams);
   return static_cast<int>(cudaGetLastError());
 }
-template int cuest_cuda_launch_eri<float>(const EriDevice<float>&, const EriPlan&, bool, double*);
-template int cuest_cuda_launch_eri<double>(const EriDevice<double>&, const EriPlan&, bool, double*);
+template int cuest_cuda_launch_eri<float>(const EriDevice<float>&, const EriPlan&, bool, double*,
+                                          const cudaStream_t*, int);
+template int cuest_cuda_launch_eri<double>(const EriDevice<double>&, const EriPlan&, bool, double*,
+                                           const cudaStream_t*, int);
 
 int cuest_cuda_launch_store(const EriPair* pairs, const EriQuad* quads, const EriPlace* places,
                             const double* scale, const EriPlan& plan, const double* packed, int nbf,

@@ -17,6 +17,11 @@ struct Segment {
   int shell, ctr, L, func;
 };
 
+/** Tasks per class to aim for, enough to fill a large GPU several times. */
+constexpr size_t TASKS_PER_CLASS = 1 << 18;
+/** Upper limit, so that no thread runs much longer than its neighbours. */
+constexpr size_t MAX_TASK_PRIMS = 64;
+
 /** Pairs whose prefactor is below this cannot reach an integral in fp64. */
 constexpr double PAIR_CUTOFF = 1e-20;
 
@@ -121,19 +126,26 @@ struct Builder {
     c.ncomp[2] = cuest_ncart(ls[ket_class][0]);
     c.ncomp[3] = cuest_ncart(ls[ket_class][1]);
   }
-  void add(int bra, int ket, size_t quad0) {
-    const int quad = static_cast<int>(plan.quads.size() - quad0);
-    plan.quads.push_back({bra, ket});
-    const int nbra = plan.pairs[bra].nprim, nket = plan.pairs[ket].nprim;
-    if (nbra == 0 || nket == 0)
-      return;
-    const int step = cuest_task_step(nket);
-    for (int part = 0; part * step < nbra; ++part)
-      plan.tasks.push_back({quad, part});
-  }
+  void add(int bra, int ket) { plan.quads.push_back({bra, ket}); }
   void end_class(int bra_class, int ket_class) {
     EriClassRange& c = plan.classes[cuest_eri_class(bra_class, ket_class)];
     c.nquad = plan.quads.size() - c.quad0;
+    /* A small class gets short tasks: its run time is that of its longest thread. */
+    const auto nprim = [&](int pair) { return static_cast<size_t>(plan.pairs[pair].nprim); };
+    size_t total = 0;
+    for (size_t q = c.quad0; q < plan.quads.size(); ++q)
+      total += nprim(plan.quads[q].bra) * nprim(plan.quads[q].ket);
+    c.task_prims =
+        static_cast<int>(std::min(MAX_TASK_PRIMS, std::max<size_t>(1, total / TASKS_PER_CLASS)));
+    for (size_t q = 0; q < c.nquad; ++q) {
+      const EriQuad quad = plan.quads[c.quad0 + q];
+      const int nbra = plan.pairs[quad.bra].nprim, nket = plan.pairs[quad.ket].nprim;
+      if (nbra == 0 || nket == 0)
+        continue;
+      const int step = cuest_task_step(nket, c.task_prims);
+      for (int part = 0; part * step < nbra; ++part)
+        plan.tasks.push_back({static_cast<int>(q), part});
+    }
     c.ntask = plan.tasks.size() - c.task0;
     plan.packed += c.nquad * static_cast<size_t>(c.size());
   }
@@ -170,7 +182,7 @@ void run_class(const EriPlan& plan, const EriClassRange& c,
     const EriTask task = plan.tasks[c.task0 + i];
     const EriQuad quad = plan.quads[c.quad0 + task.quad];
     const EriPair bra = plan.pairs[quad.bra], ket = plan.pairs[quad.ket];
-    const int step = cuest_task_step(ket.nprim);
+    const int step = cuest_task_step(ket.nprim, c.task_prims);
     const int b0 = task.part * step, b1 = std::min(bra.nprim, b0 + step);
     T values[N] = {};
     if (rys)
@@ -237,7 +249,6 @@ EriPlan eri_plan_tensor(const BasisData& basis, const double* bounds, double tol
   for (int c1 = CUEST_NUM_PAIR_CLASSES - 1; c1 >= 0; --c1)
     for (int c2 = c1; c2 >= 0; --c2) {
       b.begin_class(c1, c2);
-      const size_t quad0 = b.plan.quads.size();
       for (int x = 0; x < nruns; ++x) {
         if (b.pair_class[start[x]] != c1)
           continue;
@@ -247,7 +258,7 @@ EriPlan eri_plan_tensor(const BasisData& basis, const double* bounds, double tol
           for (int bra = start[x]; bra < start[x + 1]; ++bra)
             for (int ket = x == y ? bra : start[y]; ket < start[y + 1]; ++ket)
               if (!bounds || !(q[bra] * q[ket] < tol))
-                b.add(bra, ket, quad0);
+                b.add(bra, ket);
         }
       }
       b.end_class(c1, c2);
@@ -260,10 +271,9 @@ EriPlan eri_plan_schwarz(const BasisData& basis) {
   const int npairs = static_cast<int>(b.plan.pairs.size());
   for (int c = CUEST_NUM_PAIR_CLASSES - 1; c >= 0; --c) {
     b.begin_class(c, c);
-    const size_t quad0 = b.plan.quads.size();
     for (int k = 0; k < npairs; ++k)
       if (b.pair_class[k] == c)
-        b.add(k, k, quad0);
+        b.add(k, k);
     b.end_class(c, c);
   }
   return std::move(b.plan);
@@ -351,9 +361,8 @@ EriPlan eri_plan_batch(const BasisData& basis, const cuestQuartet_t* quartets, i
   for (int c1 = 0; c1 < CUEST_NUM_PAIR_CLASSES; ++c1)
     for (int c2 = 0; c2 <= c1; ++c2) {
       b.begin_class(c1, c2);
-      const size_t quad0 = b.plan.quads.size();
       for (; next < order.size() && items[order[next]].cls == cuest_eri_class(c1, c2); ++next) {
-        b.add(items[order[next]].bra, items[order[next]].ket, quad0);
+        b.add(items[order[next]].bra, items[order[next]].ket);
         b.plan.places.push_back(items[order[next]].place);
       }
       b.end_class(c1, c2);

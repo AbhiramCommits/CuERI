@@ -5,6 +5,8 @@
 #ifndef CUEST_CUDA_BACKEND_H
 #define CUEST_CUDA_BACKEND_H
 
+#include <cuda_runtime.h>
+
 #include "cuest_internal.h"
 #include "eri_plan.h"
 
@@ -60,7 +62,8 @@ int cuest_cuda_launch_one_electron(const DeviceBasis& db, int which, bool fp32, 
                                    int nwork);
 /* Computes every class into packed, which must be zero.  Does not wait. */
 template <typename T>
-int cuest_cuda_launch_eri(const EriDevice<T>& dev, const EriPlan& plan, bool rys, double* packed);
+int cuest_cuda_launch_eri(const EriDevice<T>& dev, const EriPlan& plan, bool rys, double* packed,
+                          const cudaStream_t* streams, int nstreams);
 /* Copies packed to the blocks in places, or to the nbf^4 tensor without places. */
 int cuest_cuda_launch_store(const EriPair* pairs, const EriQuad* quads, const EriPlace* places,
                             const double* scale, const EriPlan& plan, const double* packed, int nbf,

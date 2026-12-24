@@ -347,20 +347,19 @@ CUEST_HD constexpr int cuest_eri_class(int bra, int ket) {
 }
 
 /** @brief X(class id, LA, LB, LC, LD) for every class. */
-#define CUEST_FOR_EACH_ERI_CLASS(X)                                                           \
-  X(0, 0, 0, 0, 0)                                                                            \
-  X(1, 1, 0, 0, 0)                                                                            \
-  X(2, 1, 0, 1, 0)                                                                            \
-  X(3, 1, 1, 0, 0) X(4, 1, 1, 1, 0) X(5, 1, 1, 1, 1) X(6, 2, 0, 0, 0) X(7, 2, 0, 1, 0)        \
-      X(8, 2, 0, 1, 1) X(9, 2, 0, 2, 0) X(10, 2, 1, 0, 0) X(11, 2, 1, 1, 0) X(12, 2, 1, 1, 1) \
-          X(13, 2, 1, 2, 0) X(14, 2, 1, 2, 1) X(15, 2, 2, 0, 0) X(16, 2, 2, 1, 0)             \
-              X(17, 2, 2, 1, 1) X(18, 2, 2, 2, 0) X(19, 2, 2, 2, 1) X(20, 2, 2, 2, 2)
+#define CUEST_FOR_EACH_ERI_CLASS(X)                                                            \
+  X(0, 0, 0, 0, 0)                                                                             \
+  X(1, 1, 0, 0, 0)                                                                             \
+  X(2, 1, 0, 1, 0)                                                                             \
+  X(3, 1, 1, 0, 0)                                                                             \
+  X(4, 1, 1, 1, 0) X(5, 1, 1, 1, 1) X(6, 2, 0, 0, 0) X(7, 2, 0, 1, 0) X(8, 2, 0, 1, 1)         \
+      X(9, 2, 0, 2, 0) X(10, 2, 1, 0, 0) X(11, 2, 1, 1, 0) X(12, 2, 1, 1, 1) X(13, 2, 1, 2, 0) \
+          X(14, 2, 1, 2, 1) X(15, 2, 2, 0, 0) X(16, 2, 2, 1, 0) X(17, 2, 2, 1, 1)              \
+              X(18, 2, 2, 2, 0) X(19, 2, 2, 2, 1) X(20, 2, 2, 2, 2)
 
-/** @brief Primitive quartets per thread; longer quartets are split over their bra. */
-constexpr int CUEST_TASK_PRIMS = 64;
-/** @brief Bra primitives per task for a ket with nket primitives. */
-CUEST_HD inline int cuest_task_step(int nket) {
-  return nket >= CUEST_TASK_PRIMS ? 1 : CUEST_TASK_PRIMS / nket;
+/** @brief Bra primitives per task, for tasks of about prims primitive quartets. */
+CUEST_HD inline int cuest_task_step(int nket, int prims) {
+  return nket >= prims ? 1 : prims / nket;
 }
 
 #endif /* CUEST_ERI_CLASS_CUH */

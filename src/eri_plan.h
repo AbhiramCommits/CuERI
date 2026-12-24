@@ -38,7 +38,8 @@ struct EriTask {
 struct EriClassRange {
   size_t quad0 = 0, nquad = 0;
   size_t task0 = 0, ntask = 0;
-  size_t out0 = 0; /**< First value in the packed output. */
+  size_t out0 = 0;    /**< First value in the packed output. */
+  int task_prims = 1; /**< Primitive quartets per task, see cuest_task_step(). */
   int ncomp[4] = {1, 1, 1, 1};
   CUEST_HD int size() const { return ncomp[0] * ncomp[1] * ncomp[2] * ncomp[3]; }
 };

@@ -10,6 +10,8 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdio>
+#include <cstring>
+#include <mutex>
 #include <vector>
 
 namespace cuest {
@@ -104,6 +106,54 @@ bool build_device_basis(const BasisData& basis, DeviceBuffers& buf, DeviceBasis&
   return true;
 }
 
+/**
+ * Copy a large result to ordinary host memory.  The transfer goes through two pinned
+ * buffers: while the GPU fills one, the host threads empty the other.
+ */
+bool copy_to_host(double* dst, const double* src, size_t bytes) {
+  constexpr size_t CHUNK = size_t{16} << 20;
+  if (bytes < 2 * CHUNK)
+    return cudaMemcpy(dst, src, bytes, cudaMemcpyDeviceToHost) == cudaSuccess;
+  static std::mutex mutex; /* the buffers are kept: pinning memory is slow */
+  static char* pinned[2] = {};
+  const std::lock_guard<std::mutex> lock(mutex);
+  for (char*& p : pinned)
+    if (!p && cudaMallocHost(&p, CHUNK) != cudaSuccess) {
+      p = nullptr;
+      return cudaMemcpy(dst, src, bytes, cudaMemcpyDeviceToHost) == cudaSuccess;
+    }
+  cudaStream_t stream;
+  if (cudaStreamCreate(&stream) != cudaSuccess)
+    return false;
+  const char* from = reinterpret_cast<const char*>(src);
+  char* to = reinterpret_cast<char*>(dst);
+  const size_t chunks = (bytes + CHUNK - 1) / CHUNK;
+  const auto size = [&](size_t c) { return std::min(CHUNK, bytes - c * CHUNK); };
+  bool ok =
+      cudaMemcpyAsync(pinned[0], from, size(0), cudaMemcpyDeviceToHost, stream) == cudaSuccess;
+  for (size_t c = 0; ok && c < chunks; ++c) {
+    ok = cudaStreamSynchronize(stream) == cudaSuccess;
+    if (ok && c + 1 < chunks)
+      ok = cudaMemcpyAsync(pinned[(c + 1) % 2], from + (c + 1) * CHUNK, size(c + 1),
+                           cudaMemcpyDeviceToHost, stream) == cudaSuccess;
+    if (!ok)
+      break;
+    constexpr size_t PIECE = size_t{1} << 20;
+    const char* full = pinned[c % 2];
+    const long pieces = static_cast<long>((size(c) + PIECE - 1) / PIECE);
+#if defined(CUEST_USE_OPENMP)
+#pragma omp parallel for schedule(static)
+#endif
+    for (long i = 0; i < pieces; ++i) {
+      const size_t at = static_cast<size_t>(i) * PIECE;
+      std::memcpy(to + c * CHUNK + at, full + at, std::min(PIECE, size(c) - at));
+    }
+  }
+  cudaStreamSynchronize(stream);
+  cudaStreamDestroy(stream);
+  return ok;
+}
+
 /** Device memory that is freed when it goes out of scope. */
 template <typename T>
 class Buffer {
@@ -150,10 +200,17 @@ cuestStatus_t compute(const EriPlan& plan, const PlanOnDevice& on_device, cuestE
   dev.quads = on_device.quads.get();
   dev.tasks = on_device.tasks.get();
   dev.boys = boys.get();
-  const int launched =
-      cuest_cuda_launch_eri(dev, plan, algo == CUEST_ERI_ALGO_RYS, on_device.packed.get());
+  constexpr int NSTREAMS = 4;
+  cudaStream_t streams[NSTREAMS] = {};
+  for (cudaStream_t& s : streams)
+    if (cudaStreamCreate(&s) != cudaSuccess)
+      return CUEST_INTERNAL_ERROR;
+  const int launched = cuest_cuda_launch_eri(dev, plan, algo == CUEST_ERI_ALGO_RYS,
+                                             on_device.packed.get(), streams, NSTREAMS);
   /* Faults inside a kernel only show up once it has finished. */
   const cudaError_t finished = cudaDeviceSynchronize();
+  for (const cudaStream_t s : streams)
+    cudaStreamDestroy(s);
   if (launched != cudaSuccess || finished != cudaSuccess) {
     std::fprintf(stderr, "cuERI: ERI kernels failed: %s\n",
                  cudaGetErrorString(launched != cudaSuccess ? static_cast<cudaError_t>(launched)
@@ -264,7 +321,7 @@ cuestStatus_t cuda_eri_tensor(const BasisData& basis, cuestPrecision_t precision
   if (st != CUEST_SUCCESS)
     return st;
   const std::chrono::duration<double, std::milli> ms = std::chrono::steady_clock::now() - start;
-  if (cudaMemcpy(eri, d_eri.get(), bytes, cudaMemcpyDeviceToHost) != cudaSuccess)
+  if (!copy_to_host(eri, d_eri.get(), bytes))
     return CUEST_INTERNAL_ERROR;
   if (stats) {
     eri_count_quartets(basis, bound_data, screen_tol, &stats->quartets_total,
