@@ -51,9 +51,9 @@ and reports statistics.  It is what the RHF script and the benchmark use.
 (for example a screened list produced elsewhere, or a distributed computation
 that owns a slice of the tensor).  It takes explicit shell indices and optional
 byte offsets, computes exactly those blocks and does not assume symmetry.  The
-two entry points share the same per-quartet kernel, so a batch result and the
-corresponding tensor block are bit-for-bit identical
-(`tests/test_batch_api.cpp`).
+two entry points share the same per-quartet kernel. On the CPU a batch result and the
+corresponding tensor block are bit-for-bit identical; on the GPU they can differ in the
+last digits, because bra and ket may be swapped (`tests/test_batch_api.cpp`).
 
 The batch block layout is `(fa, fb, fc, fd)` with `fa` running over the
 functions of shell `i` first, matching the tensor's `(mu, nu, la, si)` indexing.
@@ -86,16 +86,32 @@ temporary bases without touching the repository.
 
 ## CUDA layout
 
-The device kernel receives a `DeviceBasis` struct of flat arrays (one offset per
-shell into concatenated exponent and coefficient arrays) rather than an array of
-structs.  Coefficients stay in double precision on the device and are cast to
-the kernel real type at use, so one H2D copy serves both the fp32 and fp64
-instantiations.
+Two-electron integrals start from a plan that the host builds (`src/eri_plan.cpp`):
 
-The ERI kernel is templated on `<typename T, int LA, int LB, int LC, int LD>` and
-the host launches it once per angular-momentum class, so the compiler sees
-constant loop bounds and the register footprint scales with the class instead of
-always being sized for dddd.
+* Each contraction column counts as a shell. A pair of shells is stored with its larger
+  angular momentum first and carries its list of primitive pairs, so the exponentials and
+  the product centres are computed once. Primitive pairs with a prefactor below 1e-20 are
+  dropped.
+* The eight permutations of a quartet have the same value, so ordering the pairs leaves 21
+  angular-momentum classes instead of 81.
+* Pairs with the same class and the same number of primitives sit next to each other, so
+  threads that run side by side do equal work.
 
-At Tier C (this build) the CUDA sources are not compiled; the parity test
+On the device there are two steps. In the first, one thread computes every component of one
+quartet, with one kernel per class. It builds the Boys values and the recurrence tables once
+per primitive quartet and shares them between the components. The first version used one
+thread per component, which rebuilt them up to 1,296 times. A quartet with more than 64
+primitive quartets is split over several threads, which add up their parts with atomics.
+The second step copies the values to the tensor or to the caller's blocks.
+
+`T, LA, LB, LC, LD` are template parameters, so scratch arrays have the size of their class.
+The Boys function is a Taylor expansion around a tabulated point, with the table computed on
+the host by `cuest_boys_vec`. Primitive data is prepared in fp64 and converted once for fp32.
+
+All of this except the launch code also compiles for the host. `tests/test_eri_plan.cpp` runs
+it there against the CPU backend, so most mistakes show up without a GPU.
+
+The one-electron kernel still uses one thread per matrix element.
+
+At Tier C (no CUDA toolkit) the CUDA sources are not compiled; the parity test
 records that fact instead of silently passing.

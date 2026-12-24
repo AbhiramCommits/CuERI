@@ -89,7 +89,7 @@ int main() {
   if (cuestERIBatch(h, b, quartets.data(), 3, CUEST_FP64, packed.data(), nullptr) != CUEST_SUCCESS)
     return 1;
   for (size_t k = 0; k < offsets[3]; ++k) {
-    if (std::fabs(packed[k] - batch[k]) > 0.0) {
+    if (std::fabs(packed[k] - batch[k]) > 1e-14) {
       std::printf("FAIL: contiguous packing differs at %zu\n", k);
       ++failures;
       break;
