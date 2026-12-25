@@ -3,9 +3,7 @@
 A C++17/CUDA library for the Gaussian-basis integrals behind Hartree–Fock and DFT.
 From a molecule and an s/p/d basis it computes the overlap, kinetic and nuclear
 matrices and the two-electron repulsion tensor `(μν|λσ)`, on the CPU or an NVIDIA GPU.
-
-It has a C99 API with status codes, Python bindings and a CMake package. Conventions
-follow PySCF/libcint with Cartesian, unit-normalized functions.
+It has a C99 API, Python bindings and a CMake package, and follows PySCF's conventions.
 
 Environment: measured on an NVIDIA A100 with 18 threads of an AMD EPYC 7742 and on an A40
 with nine threads of a Xeon Gold 6342, both with CUDA 12.8.
@@ -15,7 +13,6 @@ with nine threads of a Xeon Gold 6342, both with CUDA 12.8.
 - **McMurchie–Davidson** recurrences expand each Gaussian product in Hermite
   Gaussians and build the integrals from the Boys function.
 - **Rys quadrature** is a second method for the same integrals, used as a check.
-  Its roots are built at run time from the Boys moments.
 - **Boys function:** downward recursion up to `T = 30`, upward above it. Upward
   recursion at small `T` would lose the high orders that d shells need.
 - **Schwarz screening** drops shell quartets whose bound is below a tolerance.
@@ -57,9 +54,8 @@ Median of three runs for the full tensor in fp64, in ms, including the copy to t
 | benzene | 6-31G | 52 | 5.3 | 370 | 59 | 15 | 769 |
 | benzene | 6-31G\* | 189 | 29 | 690 | 197 | 74 | 1,348 |
 
-**This libcint column is not a like-for-like race.** It computes every element, while cuERI
-computes one of each eight equal ones and copies it. libcint can do the same. On the A100
-machine, with 18 threads:
+**That libcint column computes every element, while cuERI computes one of each eight equal
+ones and copies it.** libcint can do the same. In ms, on the A100 machine:
 
 | benzene | cuERI, full tensor | libcint with symmetry, full tensor | libcint with symmetry, packed |
 |---|---|---|---|
@@ -67,9 +63,8 @@ machine, with 18 threads:
 | 6-31G | 52 | 81 | 58 |
 | 6-31G\* | 189 | 295 | 96 |
 
-So the GPU is up to 1.6 times faster for a full tensor in host memory, and slower than a
-packed one. Most of its time goes into copying the `nbf⁴` result. Code that kept the
-integrals on the GPU would see the kernel time. For small molecules the CPU is faster.
+So the GPU is up to 1.6 times faster for a full tensor, and slower than a packed one. Most
+of its time goes into copying the `nbf⁴` result. For small molecules the CPU is faster.
 
 The first GPU version used one thread per component. On the same A40, benzene/6-31G\* took
 3,048 ms with it and takes 197 ms now.
@@ -96,8 +91,7 @@ Full tables: [A40](results/RESULTS.md) and [A100](results/a100/RESULTS.md).
 | | status |
 |---|---|
 | CPU backend | tests and PySCF comparison; CI with GCC and Clang |
-| CUDA backend, including batches | 9 CTest suites and 9 pytest checks pass on an A100 and an A40 |
-| CUDA integral code without a GPU | CI compiles it, and runs the same source on the CPU |
+| CUDA backend, including batches | 9 CTest suites and 9 pytest checks pass on an A100 and an A40; CI compiles it and runs its integral code on the CPU |
 | Hartree–Fock | nine cases against PySCF |
 | Measured GPU occupancy | not done: the rented GPU did not allow access to performance counters |
 
@@ -135,15 +129,14 @@ documented in [`include/cuest/cuest_eri.h`](include/cuest/cuest_eri.h).
 - The CPU backend is slow: it took 40 ms on one Xeon thread for water/6-31G\*, where the new
   GPU code compiled for the CPU took 6 ms. Compare the GPU with libcint, not with it.
 - The full tensor needs `nbf⁴` doubles in GPU memory, which limits molecule size.
-- Rys is slower than McMurchie–Davidson for nearly all cases; it is kept as a check.
+- Rys is slower than McMurchie–Davidson on the CPU and the A40. On the A100 it is sometimes
+  faster ([all timings](results/a100/RESULTS.md)).
 - An installed package finds its basis data through `CUEST_DATA_DIR` or the source path.
 
 ## What I learned
 
 - Porting a CPU loop one output per thread can multiply the work. Each thread rebuilt tables
   that a whole quartet could share, up to 1,296 times for (dd|dd).
-- My first guesses were idle threads and scratch size. Reading what each thread computed
-  showed the larger cause.
 - Once the kernels were fast, the copy to the host was the bottleneck. Two pinned buffers and
   parallel host copies made it several times shorter.
 - A baseline has to do the same work. Against libcint without symmetry the A100 looked 3.6
