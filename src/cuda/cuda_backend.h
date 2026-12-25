@@ -6,6 +6,9 @@
 #define CUEST_CUDA_BACKEND_H
 
 #include "cuest_internal.h"
+#include "eri_plan.h"
+
+struct CUstream_st; /* cudaStream_t is a pointer to this */
 
 namespace cuest {
 
@@ -43,26 +46,28 @@ struct DeviceBasis {
   const double* charges = nullptr;
 };
 
-struct QuartetDev {
-  int i, j, k, l;
+/** @brief Device copies of an EriPlan, with the primitives in the kernel's precision. */
+template <typename T>
+struct EriDevice {
+  const EriPair* pairs = nullptr;
+  const CuestPrimPair<T>* prims = nullptr;
+  const EriQuad* quads = nullptr;
+  const EriTask* tasks = nullptr;
+  const T* boys = nullptr;
 };
 
 /* Launchers implemented in cuest_kernels.cu (plain C++ entry points so the
    kernel launch lives in the same translation unit as the kernel). */
 int cuest_cuda_launch_one_electron(const DeviceBasis& db, int which, bool fp32, double* out, int ld,
                                    int nwork);
-int cuest_cuda_launch_schwarz(const DeviceBasis& db, double* q_pair);
-/** @brief Quartets of one angular-momentum class, id ((la*3+lb)*3+lc)*3+ld. */
-struct QuartetClass {
-  std::vector<QuartetDev> quartets;
-  std::vector<size_t> offsets; /**< Batch only: position of each packed block. */
-};
-constexpr int CUEST_NUM_CLASSES = 81;
-
-/* With offsets the blocks are packed into out, otherwise they are scattered into
-   the nbf^4 tensor.  Returns once every kernel has finished. */
-int cuest_cuda_launch_eri(const DeviceBasis& db, const std::vector<QuartetClass>& classes,
-                          bool fp32, int algo, double* out);
+/* Computes every class into packed, which must be zero.  Does not wait. */
+template <typename T>
+int cuest_cuda_launch_eri(const EriDevice<T>& dev, const EriPlan& plan, bool rys, double* packed,
+                          CUstream_st* const* streams, int nstreams);
+/* Copies packed to the blocks in places, or to the nbf^4 tensor without places. */
+int cuest_cuda_launch_store(const EriPair* pairs, const EriQuad* quads, const EriPlace* places,
+                            const double* scale, const EriPlan& plan, const double* packed, int nbf,
+                            double* out);
 
 }  // namespace cuest
 

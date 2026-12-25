@@ -27,6 +27,10 @@ set(CUEST_CUDA_AVAILABLE OFF)
 if(CUEST_ENABLE_CUDA)
   check_language(CUDA)
   if(CMAKE_CUDA_COMPILER)
+    # nvcc's own default can be older than the fp64 atomics the kernels need.
+    if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+      set(CMAKE_CUDA_ARCHITECTURES 75 CACHE STRING "CUDA architectures (60 or newer)")
+    endif()
     enable_language(CUDA)
     set(CUEST_CUDA_AVAILABLE ON)
     set(CMAKE_CUDA_STANDARD 17)
@@ -72,6 +76,7 @@ set(CUEST_SOURCES
     src/basis_loader.cpp
     src/one_electron.cpp
     src/eri_cpu.cpp
+    src/eri_plan.cpp
     src/reference/ref_one_electron.cpp)
 
 if(CUEST_CUDA_AVAILABLE)

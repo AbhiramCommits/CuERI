@@ -1,0 +1,10 @@
+cuERI test summary (2026-12-24T23:59:22Z)
+
+CTest:
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =  11.39 sec
+
+pytest:
+9 passed in 0.50s

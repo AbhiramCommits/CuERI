@@ -3,38 +3,24 @@
 A C++17/CUDA library for the Gaussian-basis integrals behind Hartree–Fock and DFT.
 From a molecule and an s/p/d basis it computes the overlap, kinetic and nuclear
 matrices and the two-electron repulsion tensor `(μν|λσ)`, on the CPU or an NVIDIA GPU.
+It has a C99 API, Python bindings and a CMake package, and follows PySCF's conventions.
 
-It has a C99 API with status codes, Python bindings and a CMake package. Conventions
-follow PySCF/libcint with Cartesian, unit-normalized functions.
-
-Results were measured on an NVIDIA A40 with nine threads of an Intel Xeon Gold 6342
-and CUDA 12.8, unless a section says otherwise.
+Environment: measured on an NVIDIA A100 with 18 threads of an AMD EPYC 7742 and on an A40
+with nine threads of a Xeon Gold 6342, both with CUDA 12.8.
 
 ## How it works
 
 - **McMurchie–Davidson** recurrences expand each Gaussian product in Hermite
   Gaussians and build the integrals from the Boys function.
 - **Rys quadrature** is a second method for the same integrals, used as a check.
-  Its roots are built at run time from the Boys moments.
-- **Boys function:** a Taylor series for `T < 1e-8`, downward recursion up to
-  `T = 30`, then `erf` with upward recursion. Upward recursion at small `T` would
-  cancel and lose the high orders that d shells need.
+- **Boys function:** downward recursion up to `T = 30`, upward above it. Upward
+  recursion at small `T` would lose the high orders that d shells need.
 - **Schwarz screening** drops shell quartets whose bound is below a tolerance.
 - **One set of kernel headers** (`src/kernels/*.cuh`) is compiled for both the CPU
   (OpenMP) and the GPU.
-- **On the GPU**, quartets are grouped into 81 angular-momentum classes, each with its
-  own compiled kernel. A quartet gets one block of 128 threads, and each thread
-  computes one component.
-
-```
-include/cuest/    public C header
-src/              API, basis loader, CPU backend
-src/kernels/      integral code shared by CPU and GPU
-src/cuda/         CUDA backend
-python/cuest/     Python bindings
-tests/, bench/    CTest and pytest suites, CPU benchmark
-scripts/          validation, SCF, benchmark and report scripts
-```
+- **On the GPU**, one thread computes a whole shell quartet, and all of its components
+  share one set of Boys values and recurrence tables. Each of the 21 angular-momentum
+  classes has its own compiled kernel. See [docs/DESIGN.md](docs/DESIGN.md#cuda-layout).
 
 ## Results
 
@@ -46,64 +32,48 @@ absolute difference divided by the largest reference value in the shell class.
 | integrals | fp64 | fp32 |
 |---|---|---|
 | overlap, kinetic, nuclear | 4.0e-14 | 1.6e-06 |
-| two-electron | 5.4e-14 | 1.9e-06 |
+| two-electron | 5.4e-14 | 3.5e-07 |
 
-The largest difference between the GPU and CPU backends was 2.1e-14, over the
-one-electron matrices, Schwarz bounds and both ERI methods for the same nine cases.
+A NumPy Hartree–Fock that uses only cuERI integrals reproduces PySCF's energy to 3e-10 Ha
+or better in all nine cases. With fp32 two-electron integrals the difference is at most
+1.7e-05 Ha ([all energies](results/rhf_closed_loop.csv)).
 
-### Hartree–Fock energy from GPU integrals
+### Speed
 
-A NumPy SCF that uses only cuERI integrals, compared with PySCF. In the fp32 column
-only the two-electron integrals are single precision.
+Median of three runs for the full tensor in fp64, in ms, including the copy to the host.
+"Kernels" is the part spent on uploads and GPU work.
 
-| molecule | basis | E(PySCF) / Ha | difference, fp64 | difference, fp32 |
-|---|---|---|---|---|
-| water | STO-3G | -74.9630231385 | 1.2e-11 | 1.4e-06 |
-| water | 6-31G | -75.9839744727 | 1.5e-11 | 1.9e-07 |
-| water | 6-31G\* | -76.0105049883 | 1.7e-11 | 1.4e-07 |
-| methane | STO-3G | -39.7267404369 | 1.8e-12 | 1.8e-06 |
-| methane | 6-31G | -40.1804220317 | 2.6e-11 | 3.0e-06 |
-| methane | 6-31G\* | -40.1950910741 | 3.1e-11 | 3.0e-06 |
-| benzene | STO-3G | -227.8910044176 | 6.6e-11 | 3.2e-05 |
-| benzene | 6-31G | -230.6232832377 | 2.0e-12 | 2.2e-05 |
-| benzene | 6-31G\* | -230.7021607398 | 3.0e-10 | 2.1e-05 |
+| molecule | basis | A100 | kernels | libcint, 18 threads | A40 | kernels | libcint, 9 threads |
+|---|---|---|---|---|---|---|---|
+| hydrogen | STO-3G | 0.9 | 0.1 | 0.1 | 0.6 | 0.1 | 0.1 |
+| water | STO-3G | 6.6 | 0.7 | 0.4 | 2.2 | 0.9 | 0.5 |
+| water | 6-31G | 2.3 | 0.8 | 1.0 | 2.5 | 1.1 | 1.6 |
+| water | 6-31G\* | 10 | 6.3 | 1.6 | 13 | 8.5 | 2.4 |
+| methane | 6-31G | 2.4 | 0.8 | 2.6 | 2.8 | 1.1 | 4.5 |
+| benzene | STO-3G | 16 | 4.8 | 99 | 19 | 6.2 | 192 |
+| benzene | 6-31G | 52 | 5.3 | 370 | 59 | 15 | 769 |
+| benzene | 6-31G\* | 189 | 29 | 690 | 197 | 74 | 1,348 |
 
-### Speed: the GPU is slower than nine CPU threads
+**That libcint column computes every element, while cuERI computes one of each eight equal
+ones and copies it.** libcint can do the same. In ms, on the A100 machine:
 
-Median of three runs for the full tensor, in ms. GPU times include transfers.
+| benzene | cuERI, full tensor | libcint with symmetry, full tensor | libcint with symmetry, packed |
+|---|---|---|---|
+| STO-3G | 16 | 17 | 14 |
+| 6-31G | 52 | 81 | 58 |
+| 6-31G\* | 189 | 295 | 96 |
 
-| molecule | basis | GPU fp64 | GPU fp32 | CPU, 1 thread | CPU, 9 threads | libcint, 9 threads |
-|---|---|---|---|---|---|---|
-| hydrogen | STO-3G | 16.9 | 8.2 | 0.3 | 0.3 | 0.1 |
-| water | STO-3G | 46.4 | 32.8 | 6.8 | 1.9 | 0.5 |
-| water | 6-31G | 110 | 78.4 | 23.8 | 3.7 | 1.6 |
-| water | 6-31G\* | 190 | 130 | 40.1 | 4.9 | 2.4 |
-| methane | 6-31G | 112 | 88.9 | 66.2 | 8.7 | 4.7 |
-| benzene | STO-3G | 445 | 324 | 2,088 | 313 | 197 |
-| benzene | 6-31G | 1,422 | 986 | 7,529 | 1,186 | 789 |
-| benzene | 6-31G\* | 3,048 | 1,935 | 17,889 | 2,332 | 1,415 |
+So the GPU is up to 1.6 times faster for a full tensor, and slower than a packed one. Most
+of its time goes into copying the `nbf⁴` result. For small molecules the CPU is faster.
 
-The GPU beats one CPU thread on benzene and loses everywhere to nine threads and to
-libcint, which is timed without screening or permutation symmetry.
-
-An A40 does fp64 arithmetic at 1/32 of its fp32 rate, yet fp32 is at most 2.1 times
-faster here, so arithmetic is probably not the limit. The likely causes, not yet
-tested, are in the thread layout:
-
-- A block always has 128 threads, but an (ss|ss) quartet has one component, so 127 idle.
-- Every kernel reserves the scratch space of the largest class, about 18,700 bytes per thread
-  in fp64, even for (ss|ss).
-- Small molecules spread a few quartets over up to 81 separate launches.
+The first GPU version used one thread per component. On the same A40, benzene/6-31G\* took
+3,048 ms with it and takes 197 ms now.
 
 ### Registers
 
-From the compiler, for the A40's architecture (sm_86). All 162 kernels compile without
-register spills. The occupancy is the limit that the registers allow, not a measurement.
-
-| precision | registers per thread | stack per thread | occupancy limit |
-|---|---|---|---|
-| fp64 | 126–157 | 18,656–18,736 bytes | 18.75–25% |
-| fp32 | 95–128 | 9,728–9,808 bytes | 25–31.25% |
+No McMurchie–Davidson kernel spills registers. In fp64 they use 60–254 registers and
+0–14,400 bytes of stack per thread, which limits occupancy to 12.5–50%. These are compiler
+figures for the A40 ([all classes](results/occupancy.csv)), not measured occupancy.
 
 ### Boys function, precision and screening
 
@@ -114,22 +84,21 @@ These come from the CPU backend on an Apple M3.
 - Screening at 1e-8 skips 0% of quartets for water/6-31G\*, 7.5% for benzene/STO-3G and
   11.0% for benzene/6-31G. The largest error, 9.50e-09, stays below the tolerance.
 
-Full tables are in [`results/RESULTS.md`](results/RESULTS.md).
+Full tables: [A40](results/RESULTS.md) and [A100](results/a100/RESULTS.md).
 
 ## What is validated
 
 | | status |
 |---|---|
 | CPU backend | tests and PySCF comparison; CI with GCC and Clang |
-| CUDA backend, including batches | 8 CTest suites and 9 pytest checks pass on an A40; CI only compiles it |
+| CUDA backend, including batches | 9 CTest suites and 9 pytest checks pass on an A100 and an A40; CI compiles it and runs its integral code on the CPU |
 | Hartree–Fock | nine cases against PySCF |
 | Measured GPU occupancy | not done: the rented GPU did not allow access to performance counters |
-| GPUs with fast fp64 (A100, H100) | not run |
 
 ## How to run
 
 You need CMake 3.22+, a C++17 compiler and Python 3. The CUDA backend is built when
-`nvcc` is found; set the architecture to match your GPU.
+`nvcc` is found; set the architecture to match your GPU (80 for A100, 86 for A40).
 
 ```bash
 python3 -m venv .venv
@@ -157,7 +126,18 @@ documented in [`include/cuest/cuest_eri.h`](include/cuest/cuest_eri.h).
 ## Limitations
 
 - s, p and d shells only; Cartesian functions only; no gradients.
-- The GPU thread layout needs a redesign before the GPU is worth using for speed.
+- The CPU backend is slow: it took 40 ms on one Xeon thread for water/6-31G\*, where the new
+  GPU code compiled for the CPU took 6 ms. Compare the GPU with libcint, not with it.
 - The full tensor needs `nbf⁴` doubles in GPU memory, which limits molecule size.
-- Rys is slower than McMurchie–Davidson for nearly all cases; it is kept as a check.
+- In fp64, Rys is slower than McMurchie–Davidson on the A40, and on the CPU except for H₂. On the A100 it is sometimes
+  faster ([all timings](results/a100/RESULTS.md)).
 - An installed package finds its basis data through `CUEST_DATA_DIR` or the source path.
+
+## What I learned
+
+- Porting a CPU loop one output per thread can multiply the work. Each thread rebuilt tables
+  that a whole quartet could share, up to 1,296 times for (dd|dd).
+- Once the kernels were fast, the copy to the host was the bottleneck. Two pinned buffers and
+  parallel host copies made it several times shorter.
+- A baseline has to do the same work. Against libcint without symmetry the A100 looked 3.6
+  times faster; against libcint with symmetry it is 1.6 times.

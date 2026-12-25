@@ -205,7 +205,7 @@ def main() -> int:
                if r["backend"].startswith("cuda-")}
         libcint = {(r["molecule"], r["basis"]): r for r in measured if r["algorithm"] == "libcint"}
         if gpu:
-            A("CUDA (times include transfers; the kernel column does not), ms:")
+            A("CUDA, ms. All times include the copy to the host, except the kernel column, which covers the uploads and kernels:")
             A("")
             A("| molecule | basis | MD fp64 | kernel only | Rys fp64 | MD fp32 | Rys fp32 | "
               "cpu-openmp fp64 | libcint fp64 |")
@@ -233,9 +233,9 @@ def main() -> int:
         A("Compiler figures (ptxas). The occupancy is the limit set by the registers, "
           "not a measurement.")
         A("")
-        A("| class | precision | architecture | registers/thread | stack bytes/thread | "
+        A("| class | method | precision | architecture | registers/thread | stack bytes/thread | "
           "spill stores | spill loads | occupancy limit % |")
-        A("|---|---|---|---|---|---|---|---|")
+        A("|---|---|---|---|---|---|---|---|---|")
         for r in rows:
             A("| " + " | ".join(v.replace("|", ",") for v in r.values()) + " |")
         A("")
