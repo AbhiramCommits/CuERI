@@ -16,25 +16,14 @@ with nine threads of a Xeon Gold 6342, both with CUDA 12.8.
   Gaussians and build the integrals from the Boys function.
 - **Rys quadrature** is a second method for the same integrals, used as a check.
   Its roots are built at run time from the Boys moments.
-- **Boys function:** a Taylor series for `T < 1e-8`, downward recursion up to
-  `T = 30`, then `erf` with upward recursion. Upward recursion at small `T` would
-  cancel and lose the high orders that d shells need.
+- **Boys function:** downward recursion up to `T = 30`, upward above it. Upward
+  recursion at small `T` would lose the high orders that d shells need.
 - **Schwarz screening** drops shell quartets whose bound is below a tolerance.
 - **One set of kernel headers** (`src/kernels/*.cuh`) is compiled for both the CPU
   (OpenMP) and the GPU.
 - **On the GPU**, one thread computes a whole shell quartet, and all of its components
   share one set of Boys values and recurrence tables. Each of the 21 angular-momentum
   classes has its own compiled kernel. See [docs/DESIGN.md](docs/DESIGN.md#cuda-layout).
-
-```
-include/cuest/    public C header
-src/              API, basis loader, CPU backend
-src/kernels/      integral code that compiles for both CPU and GPU
-src/cuda/         CUDA backend
-python/cuest/     Python bindings
-tests/, bench/    CTest and pytest suites, CPU benchmark
-scripts/          validation, SCF, benchmark and report scripts
-```
 
 ## Results
 
@@ -87,14 +76,9 @@ The first GPU version used one thread per component. On the same A40, benzene/6-
 
 ### Registers
 
-From the compiler, for the A40. None of the McMurchie–Davidson kernels spill registers.
-
-| precision | registers per thread | stack per thread | occupancy limit |
-|---|---|---|---|
-| fp64 | 60–254 | 0–14,400 bytes | 12.5–50% |
-| fp32 | 40–152 | 0–7,200 bytes | 18.75–75% |
-
-The occupancy is the limit that the registers allow, not a measurement.
+No McMurchie–Davidson kernel spills registers. In fp64 they use 60–254 registers and
+0–14,400 bytes of stack per thread, which limits occupancy to 12.5–50%. These are compiler
+figures for the A40 ([all classes](results/occupancy.csv)), not measured occupancy.
 
 ### Boys function, precision and screening
 
