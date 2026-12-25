@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-12-24T23:59:42Z",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "os": "Linux",
+  "cpu_model": "AMD EPYC 7742 64-Core Processor",
+  "cpu_logical_cores": 128,
+  "memory_bytes": 2164309172224,
+  "compiler_cxx": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "compiler_cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "cmake_version": "cmake version 3.28.3",
+  "python_version": "3.12.3",
+  "nvcc_version": "Cuda compilation tools, release 12.8, V12.8.93",
+  "gpu_model": "NVIDIA A100-SXM4-80GB, 595.112.13, 81920 MiB",
+  "cuda_toolkit_present": true,
+  "gpu_present": true,
+  "tier": "A",
+  "tier_text": "Tier A: CUDA toolkit + working NVIDIA GPU",
+  "notes": "GPU kernel timings and Nsight Compute metrics are only measured at Tier A. At Tier B the CUDA sources compile and ptxas register/spill counts are real; all numerics and timings come from the CPU backend. At Tier C the CUDA sources are not compiled at all."
+}

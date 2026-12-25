@@ -3,6 +3,21 @@
 All notable changes to cuERI are recorded here.  The project uses semantic
 versioning for the public C API.
 
+## [Unreleased]
+
+### Changed
+
+- CUDA two-electron integrals: one thread computes a whole shell quartet, 21 classes instead
+  of 81, scratch space sized per class, Boys values from a table, overlapping kernels and a
+  pinned copy to the host. Benzene/6-31G* on an A40: 3,048 ms before, 197 ms now.
+- Schwarz bounds use the same kernels.
+- The default CUDA architecture is sm_75; the kernels need fp64 atomics (sm_60 or newer).
+
+### Added
+
+- `tests/test_eri_plan.cpp` runs the GPU's integral code on the CPU.
+- Results from an A100, and libcint timings with permutation symmetry.
+
 ## [1.0.0] - 2026-11-03
 
 ### Added

@@ -50,6 +50,7 @@ $PY scripts/screening_study.py
 
 echo "== benchmark =="
 $PY scripts/benchmark.py
+$PY scripts/libcint_symmetry.py
 
 echo "== occupancy =="
 $PY scripts/occupancy.py
