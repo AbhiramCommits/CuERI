@@ -129,7 +129,7 @@ documented in [`include/cuest/cuest_eri.h`](include/cuest/cuest_eri.h).
 - The CPU backend is slow: it took 40 ms on one Xeon thread for water/6-31G\*, where the new
   GPU code compiled for the CPU took 6 ms. Compare the GPU with libcint, not with it.
 - The full tensor needs `nbf⁴` doubles in GPU memory, which limits molecule size.
-- Rys is slower than McMurchie–Davidson on the CPU and the A40. On the A100 it is sometimes
+- In fp64, Rys is slower than McMurchie–Davidson on the A40, and on the CPU except for H₂. On the A100 it is sometimes
   faster ([all timings](results/a100/RESULTS.md)).
 - An installed package finds its basis data through `CUEST_DATA_DIR` or the source path.
 
